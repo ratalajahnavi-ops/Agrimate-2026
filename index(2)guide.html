@@ -1,0 +1,311 @@
+<!-- AGRIMATE GUIDE MODULE: add the CSS to your stylesheet and the HTML/JS before </body> -->
+
+<style>
+  .agrimate-guide-dialog {
+    width: min(620px, 94vw);
+    max-width: 94vw;
+    max-height: 88vh;
+    padding: 20px;
+    border: 1px solid var(--line, #d6e2d8);
+    border-radius: 18px;
+    background: var(--card, #fff);
+    color: var(--ink, #1b2a26);
+    box-shadow: 0 18px 55px rgba(0,0,0,.22);
+  }
+  .agrimate-guide-dialog::backdrop { background: rgba(0,0,0,.48); }
+  .agrimate-guide-dialog header {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:0 0 12px; border-bottom:1px solid var(--line,#d6e2d8);
+  }
+  .agrimate-guide-dialog h2 { margin:0; font-size:1.2rem; }
+  .agrimate-guide-dialog button {
+    min-height:44px; border:1px solid var(--line,#d6e2d8);
+    border-radius:12px; padding:8px 14px; font:inherit; font-weight:600;
+    cursor:pointer; background:var(--card,#fff); color:var(--brand-dark,#19541e);
+  }
+  .agrimate-guide-dialog .guide-primary {
+    background:var(--brand,#25732b); color:#fff; border-color:var(--brand,#25732b);
+  }
+  .guide-trigger {
+    min-height:44px; border:1px solid var(--line,#d6e2d8); border-radius:12px;
+    padding:8px 14px; font:inherit; font-weight:600; cursor:pointer;
+    background:var(--card,#fff); color:var(--brand-dark,#19541e);
+  }
+  .guide-dots { display:flex; justify-content:center; gap:8px; padding:14px 0; }
+  .guide-dot { width:9px; height:9px; border-radius:50%; background:#c7d3ca; }
+  .guide-dot.active { background:var(--brand,#25732b); transform:scale(1.2); }
+  .guide-body { text-align:center; padding:8px 4px 18px; }
+  .guide-icon { display:block; font-size:2.6rem; margin:8px 0 12px; }
+  .guide-body h3 { margin:0 0 10px; font-size:1.15rem; }
+  .guide-body p { margin:0 auto 14px; max-width:52ch; line-height:1.6; }
+  .guide-actions { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .guide-actions > div { display:flex; gap:6px; }
+  @media (max-width:420px) {
+    .agrimate-guide-dialog { padding:14px; }
+    .guide-actions button { padding:8px 11px; }
+  }
+</style>
+
+<!-- Place this trigger wherever you want the Guide option to appear. -->
+<button type="button" class="guide-trigger" id="agrimateGuideOpen">❓ Guide</button>
+
+<dialog class="agrimate-guide-dialog" id="agrimateGuideDialog" aria-labelledby="agrimateGuideTitle">
+  <header>
+    <h2 id="agrimateGuideTitle">Quick App Guide</h2>
+    <button type="button" id="agrimateGuideClose">Close</button>
+  </header>
+  <div class="guide-dots" id="agrimateGuideDots" aria-hidden="true"></div>
+  <section class="guide-body">
+    <span class="guide-icon" id="agrimateGuideIcon">🌐</span>
+    <h3 id="agrimateGuideStepTitle"></h3>
+    <p id="agrimateGuideStepText"></p>
+    <button type="button" id="agrimateGuideTools" class="guide-primary" hidden>🧪 Crop and soil tools</button>
+    <div style="margin-top:10px">
+      <button type="button" id="agrimateGuideRead">🔊 Read step aloud</button>
+    </div>
+  </section>
+  <div class="guide-actions">
+    <div><button type="button" id="agrimateGuideSkip">Skip</button></div>
+    <div>
+      <button type="button" id="agrimateGuideBack">Back</button>
+      <button type="button" id="agrimateGuideNext" class="guide-primary">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  // Uses the website's existing language and speech functions when available.
+  const getLang = () =>
+    typeof window.AGRIMATE_GET_LANG === "function"
+      ? window.AGRIMATE_GET_LANG()
+      : (document.documentElement.lang || "en").slice(0, 2);
+
+  const translate = (text) => {
+    const lang = getLang();
+    return text[lang] || text.en;
+  };
+
+  // Indian language locale map. The browser/OS must provide a matching
+  // speech voice; this module never silently substitutes an unrelated accent.
+  const INDIAN_VOICE_LOCALES = {
+    as:["as-IN"], bn:["bn-IN"], brx:["brx-IN"], doi:["doi-IN"],
+    gu:["gu-IN"], hi:["hi-IN"], kn:["kn-IN"], ks:["ks-IN"],
+    kok:["kok-IN"], mai:["mai-IN"], ml:["ml-IN"], mni:["mni-IN"],
+    mr:["mr-IN"], ne:["ne-IN"], or:["or-IN","od-IN"], pa:["pa-IN"],
+    sa:["sa-IN"], sat:["sat-IN"], sd:["sd-IN"], ta:["ta-IN"],
+    te:["te-IN"], ur:["ur-IN"], bho:["bho-IN"], hne:["hne-IN"],
+    raj:["raj-IN"], tcy:["tcy-IN"], kha:["kha-IN"], lus:["lus-IN"]
+  };
+
+  const getSpeechLanguage = () => {
+    const raw = String(getLang() || "en").toLowerCase().replace("_", "-");
+    const code = raw.split("-")[0];
+    const locales = INDIAN_VOICE_LOCALES[code];
+    if (locales) return locales[0];
+    return raw.includes("-") ? raw : "en-IN";
+  };
+
+  const findRegionalVoice = (voices, locale) => {
+    const wanted = locale.toLowerCase();
+    // Exact regional locale first (e.g. te-IN), then same language.
+    return voices.find(v => v.lang.toLowerCase() === wanted) ||
+      voices.find(v => v.lang.toLowerCase().split("-")[0] === wanted.split("-")[0]);
+  };
+
+  const speak = (text) => {
+    if (typeof window.AGRIMATE_SPEAK === "function") {
+      // If the parent website has its own multilingual TTS, use that.
+      window.AGRIMATE_SPEAK(text, getSpeechLanguage());
+      return;
+    }
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      alert("Speech is not supported by this browser. Try an updated Chrome browser.");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const locale = getSpeechLanguage();
+    const voices = window.speechSynthesis.getVoices();
+    const voice = findRegionalVoice(voices, locale);
+
+    // Do not read a regional-language selection using an English or unrelated voice.
+    if (!voice) {
+      const languageName = locale;
+      alert("A voice for " + languageName + " is not available on this device yet. Install/enable a matching " +
+        "text-to-speech voice in your device settings, then reopen the website. No other-language voice will be used.");
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice.lang;
+    utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Voice lists may load asynchronously in Chromium. Refresh availability
+  // when the browser reports that its installed voice list has changed.
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.AGRIMATE_GUIDE_VOICES = window.speechSynthesis.getVoices().map(v => ({
+        name: v.name, lang: v.lang, localService: v.localService
+      }));
+    };
+  }
+
+  const stopSpeaking = () => {
+    if (typeof window.AGRIMATE_STOP_SPEAK === "function") window.AGRIMATE_STOP_SPEAK();
+    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+
+  const steps = [
+    {
+      icon: "🌐",
+      title: {
+        en:"1. Choose Your Language", kn:"1. ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        te:"1. మీ భాషను ఎంచుకోండి", hi:"1. अपनी भाषा चुनें"
+      },
+      desc: {
+        en:"Use the language buttons at the top to switch the app screens and voice output to your preferred language.",
+        kn:"ನಿಮ್ಮ ಇಷ್ಟದ ಭಾಷೆಗೆ ಅಪ್ಲಿಕೇಶನ್ ಪರದೆಗಳು ಮತ್ತು ಧ್ವನಿಯನ್ನು ಬದಲಾಯಿಸಲು ಮೇಲಿರುವ ಭಾಷೆಯ ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ.",
+        te:"మీకు నచ్చిన భాషలో యాప్ స్క్రీన్‌లు మరియు వాయిస్ రావడానికి పైన ఉన్న భాష బటన్‌లను ఎంచుకోండి.",
+        hi:"ऐप की स्क्रीन और आवाज़ को अपनी पसंदीदा भाषा में बदलने के लिए ऊपर दिए गए भाषा बटन चुनें।"
+      }
+    },
+    {
+      icon:"🌱",
+      title:{
+        en:"2. Check Crop Problem", kn:"2. ಬೆಳೆ ಸಮಸ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+        te:"2. పంట సమస్యను పరీక్షించండి", hi:"2. फसल की समस्या जांचें"
+      },
+      desc:{
+        en:"In Farmer Doctor, choose your crop, upload a leaf photo or select symptoms to receive crop-care guidance.",
+        kn:"ರೈತ ವೈದ್ಯದಲ್ಲಿ ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+        te:"రైతు డాక్టర్‌లో మీ పంటను ఎంచుకుని, ఆకు ఫోటో అప్‌లోడ్ చేయండి లేదా లక్షణాలను ఎంచుకుని సలహా పొందండి.",
+        hi:"किसान डॉक्टर में अपनी फसल चुनें, पत्ते की फोटो डालें या लक्षण चुनकर सलाह पाएं।"
+      }
+    },
+    {
+      icon:"🏛️",
+      title:{
+        en:"3. Weather & Mandi Prices", kn:"3. ಹವಾಮಾನ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು",
+        te:"3. వాతావరణం & మార్కెట్ ధరలు", hi:"3. मौसम और मंडी भाव"
+      },
+      desc:{
+        en:"Open Weather & Mandi for weather information and market prices. Use the Scheme Directory to explore government benefits.",
+        kn:"ಹವಾಮಾನ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳಿಗಾಗಿ ಹವಾಮಾನ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ವಿಭಾಗ ತೆರೆಯಿರಿ. ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳಿಗಾಗಿ ಯೋಜನೆಗಳ ಪಟ್ಟಿಯನ್ನು ಬಳಸಿ.",
+        te:"వాతావరణం మరియు మార్కెట్ ధరల కోసం Weather & Mandi తెరవండి. ప్రభుత్వ ప్రయోజనాల కోసం పథకాల డైరెక్టరీని ఉపయోగించండి.",
+        hi:"मौसम और मंडी भाव के लिए Weather & Mandi खोलें। सरकारी लाभों के लिए योजना निर्देशिका का उपयोग करें।"
+      }
+    },
+    {
+      icon:"🧪",
+      title:{
+        en:"4. Crop & Soil Tools", kn:"4. ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ಸಾಧನಗಳು",
+        te:"4. పంట & మట్టి సాధనాలు", hi:"4. फसल और मिट्टी उपकरण"
+      },
+      desc:{
+        en:"Open Crop and Soil Tools to try the leaf-disease demo or calculate fertilizer doses using Soil Health Card values.",
+        kn:"ಎಲೆ ರೋಗದ ಡೆಮೊ ನೋಡಲು ಅಥವಾ ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಕಾರ್ಡ್ ಮೌಲ್ಯಗಳಿಂದ ರಸಗೊಬ್ಬರ ಪ್ರಮಾಣ ಲೆಕ್ಕಿಸಲು ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ಸಾಧನಗಳನ್ನು ತೆರೆಯಿರಿ.",
+        te:"ఆకు వ్యాధి డెమో చూడటానికి లేదా Soil Health Card విలువలతో ఎరువుల మోతాదును లెక్కించడానికి పంట & మట్టి సాధనాలను తెరవండి.",
+        hi:"पत्ती रोग डेमो देखने या मृदा स्वास्थ्य कार्ड के आधार पर खाद की मात्रा निकालने के लिए फसल और मिट्टी उपकरण खोलें।"
+      }
+    }
+  ];
+
+  const ui = {
+    title:{en:"Quick App Guide",kn:"ಅಪ್ಲಿಕೇಶನ್ ಮಾರ್ಗದರ್ಶಿ",te:"యాప్ మార్గదర్శి",hi:"त्वरित ऐप गाइड"},
+    close:{en:"Close",kn:"ಮುಚ್ಚಿ",te:"మూసివేయి",hi:"बंद करें"},
+    back:{en:"Back",kn:"ಹಿಂದೆ",te:"వెనుకకు",hi:"पीछे"},
+    next:{en:"Next",kn:"ಮುಂದೆ",te:"తర్వాత",hi:"आगे"},
+    skip:{en:"Skip",kn:"ಬಿಟ್ಟುಬಿಡಿ",te:"దాటవేయి",hi:"छोड़ें"},
+    done:{en:"Done",kn:"ಮುಗಿಯಿತು",te:"పూర్తి",hi:"पूर्ण"},
+    read:{en:"Read step aloud",kn:"ಈ ಹಂತವನ್ನು ಕೇಳಿ",te:"ఈ దశను వినండి",hi:"यह चरण सुनें"},
+    tools:{en:"Crop and soil tools",kn:"ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ಸಾಧನಗಳು",te:"పంట & మట్టి సాధనాలు",hi:"फसल और मिट्टी उपकरण"}
+  };
+
+  const dialog = document.getElementById("agrimateGuideDialog");
+  const openBtn = document.getElementById("agrimateGuideOpen");
+  const closeBtn = document.getElementById("agrimateGuideClose");
+  const icon = document.getElementById("agrimateGuideIcon");
+  const title = document.getElementById("agrimateGuideStepTitle");
+  const description = document.getElementById("agrimateGuideStepText");
+  const dots = document.getElementById("agrimateGuideDots");
+  const backBtn = document.getElementById("agrimateGuideBack");
+  const nextBtn = document.getElementById("agrimateGuideNext");
+  const skipBtn = document.getElementById("agrimateGuideSkip");
+  const readBtn = document.getElementById("agrimateGuideRead");
+  const toolsBtn = document.getElementById("agrimateGuideTools");
+  let currentStep = 0;
+
+  function renderStep() {
+    const step = steps[currentStep];
+    document.getElementById("agrimateGuideTitle").textContent = translate(ui.title);
+    closeBtn.textContent = translate(ui.close);
+    icon.textContent = step.icon;
+    title.textContent = translate(step.title);
+    description.textContent = translate(step.desc);
+    backBtn.textContent = translate(ui.back);
+    nextBtn.textContent = translate(currentStep === steps.length - 1 ? ui.done : ui.next);
+    skipBtn.textContent = translate(ui.skip);
+    readBtn.textContent = "🔊 " + translate(ui.read);
+    toolsBtn.textContent = "🧪 " + translate(ui.tools);
+    toolsBtn.hidden = currentStep !== 3;
+    backBtn.hidden = currentStep === 0;
+    dots.replaceChildren();
+    steps.forEach((_, index) => {
+      const dot = document.createElement("span");
+      dot.className = "guide-dot" + (index === currentStep ? " active" : "");
+      dots.append(dot);
+    });
+  }
+
+  function closeGuide() {
+    stopSpeaking();
+    dialog.close();
+  }
+
+  openBtn.addEventListener("click", () => {
+    currentStep = 0;
+    renderStep();
+    dialog.showModal();
+  });
+  closeBtn.addEventListener("click", closeGuide);
+  skipBtn.addEventListener("click", closeGuide);
+  backBtn.addEventListener("click", () => {
+    if (currentStep > 0) { currentStep--; renderStep(); }
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentStep < steps.length - 1) { currentStep++; renderStep(); }
+    else closeGuide();
+  });
+  readBtn.addEventListener("click", () => {
+    const step = steps[currentStep];
+    speak(translate(step.title) + ". " + translate(step.desc));
+  });
+  toolsBtn.addEventListener("click", () => {
+    closeGuide();
+    // Connect this to your existing Crop & Soil Tools button if its selector differs.
+    const existingToolsButton = document.querySelector("#cropSoilToolsBtn, [data-open='crop-tools']");
+    if (existingToolsButton) existingToolsButton.click();
+    else if (typeof window.AGRIMATE_OPEN_CROP_TOOLS === "function") window.AGRIMATE_OPEN_CROP_TOOLS();
+  });
+
+  // Call this after the main website changes language.
+  window.AGRIMATE_REFRESH_GUIDE = renderStep;
+})();
+</script>
+
+
+<!--
+28-language speech integration:
+The parent site should return the selected language code from
+window.AGRIMATE_GET_LANG(), e.g. "te", "kn", "hi", "bn", "as", "brx",
+"doi", "ks", "kok", "mai", "mni", "ml", "mr", "ne", "or", "pa",
+"sa", "sat", "sd", "ta", "ur", "bho", "hne", "raj", "tcy", "kha", "lus".
+For language codes not recognized by the browser, install/enable that language's
+TTS voice in the device operating system. Browser speech APIs cannot download
+voices or guarantee that every device has all 28 regional voices.
+-->
