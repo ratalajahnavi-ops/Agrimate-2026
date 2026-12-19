@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)https://agrimate-schemes-and-farmer-doctor.vercel.app/ -->
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Agrimate: Schemes and Farmer Doctor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+
+<style>
+:root {
+  --bg: #f4f7f3;
+  --card: #ffffff;
+  --ink: #1b2a26;
+  --mute: #4a5b55;
+  --line: #d6e2d8;
+  --brand: #25732b;
+  --brand-dark: #19541e;
+  --brand2: #d96f14;
+  --soft: #e6f2e5;
+  --warn: #fff3dc;
+  --danger: #b3261e;
+  --radius: 16px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101613;
+    --card: #18211c;
+    --ink: #edf4ef;
+    --mute: #b4c3bb;
+    --line: #2a3931;
+    --soft: #1d3121;
+    --warn: #332717;
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 "Inter", "Noto Sans Kannada", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Gujarati", "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* High-contrast keyboard & accessibility focus outlines (R5) */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--brand2);
+  outline-offset: 2px;
+}
+
+/* Header with centered icon */
+header {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 20px 8px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand-side h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.brand-side h1 span {
+  color: var(--brand2);
+}
+
+.sub {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.center-icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+#ico {
+  width: 60px;
+  height: 60px;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(20, 107, 46, 0.16));
+  transition: transform 0.2s ease;
+}
+
+#ico:hover {
+  transform: scale(1.04);
+}
+
+.controls-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.langs, .tabs, .mode-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.langs {
+  justify-content: flex-end;
+  position: relative;
+}
+
+.langs button, .tabs button, .mode-btn {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 22px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.langs button:hover, .tabs button:hover, .mode-btn:hover {
+  border-color: var(--brand);
+}
+
+.langs button[aria-pressed="true"] {
+  background: var(--brand2);
+  border-color: var(--brand2);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Other languages dropdown */
+.other-lang-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.other-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 240px;
+  max-width: 90vw;
+  max-height: 310px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  display: grid;
+  gap: 4px;
+}
+
+.other-lang-menu button {
+  width: 100%;
+  min-height: 44px;
+  justify-content: space-between;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.other-lang-menu button:hover {
+  background: var(--soft);
+  border-color: var(--brand);
+}
+
+.other-lang-menu button[aria-pressed="true"] {
+  background: var(--brand2);
+  color: #ffffff;
+}
+
+.nav-strip {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 20px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--brand);
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+.ai-sym {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(217, 111, 20, 0.16);
+  color: var(--brand2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mode-btn[aria-pressed="true"] { color: #b7f0b9; }
+  .ai-sym { background: rgba(255, 182, 46, 0.22); color: #ffd37a; }
+}
+
+/* Main workspace layouts */
+main {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 20px 44px;
+  display: grid;
+  grid-template-columns: minmax(340px, 440px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+main.mode-mobile {
+  max-width: 520px;
+  grid-template-columns: 1fr;
+}
+
+main.mode-laptop {
+  max-width: 1280px;
+  grid-template-columns: minmax(360px, 460px) 1fr;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.bubble {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.bubble.me {
+  background: var(--brand);
+  color: #ffffff;
+  margin-left: 24px;
+}
+
+.opts {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.opts button, .ghost, select {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 12px;
+  font: inherit;
+  text-align: left;
+  padding: 0 14px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 100%;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.opts button:hover, .ghost:hover, select:hover {
+  border-color: var(--brand);
+  background: var(--soft);
+}
+
+.say {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.say input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+  font: inherit;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.say input:focus, .qin input:focus, select:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.mic, .rec-btn {
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand2);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.mic {
+  width: 48px;
+  border-radius: 50%;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mic.on, .rec-btn.on {
+  background: var(--danger);
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(179, 38, 30, 0); }
+}
+
+.go {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #ffffff;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.go:hover {
+  background: var(--brand-dark);
+}
+
+.note {
+  color: var(--mute);
+  font-size: 0.88rem;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+.status-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.spoken-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.spoken-box strong {
+  color: var(--brand);
+}
+
+.auto-crop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--soft);
+  border: 1px solid var(--brand);
+  color: var(--brand-dark);
+  font-size: 0.86rem;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auto-crop-pill { color: #b7f0b9; }
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.drop {
+  display: block;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--mute);
+  background: var(--bg);
+}
+
+.drop img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 10px;
+  display: block;
+  margin: 10px auto 0;
+}
+
+#schemeAudioBox { display: none !important; }
+
+.audio-box {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.quiet-btn {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.quiet-btn[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 14px;
+}
+
+.sc {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.sc h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--brand);
+}
+
+.sc p { margin: 0; }
+
+.docs {
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.row button, .row a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.listen {
+  border: 1px solid var(--brand);
+  background: var(--card);
+  color: var(--brand);
+}
+
+.stop-speak {
+  border: 1px solid var(--danger);
+  background: var(--card);
+  color: var(--danger);
+}
+
+.stop-speak:hover {
+  background: rgba(179, 38, 30, 0.08);
+}
+
+.apply {
+  background: var(--brand);
+  color: #ffffff;
+  border: 1px solid var(--brand);
+}
+
+.online-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.store-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.store-chip:hover { border-color: var(--brand); transform: translateY(-1px); }
+.store-chip.amz { border-color: #d97706; color: #92400e; }
+.store-chip.flp { border-color: #2563eb; color: #1d4ed8; }
+
+@media (prefers-color-scheme: dark) {
+  .store-chip.amz { color: #fbbf24; }
+  .store-chip.flp { color: #60a5fa; }
+}
+
+.gps-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.gps-bar input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 10px;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.empty {
+  color: var(--mute);
+  padding: 28px 12px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.sec {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.sec h4 { margin: 0 0 6px; font-size: 1rem; }
+.sec ul { margin: 0; padding-left: 20px; }
+.sec li { margin-bottom: 8px; }
+
+.diag-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.sev-low { background: #25732b; }
+.sev-medium { background: #9c5c00; }
+.sev-high { background: #b3261e; }
+
+.band {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  margin: 8px 0 4px;
+}
+
+.band span {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.safe {
+  background: var(--warn);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1px solid rgba(217, 111, 20, 0.25);
+}
+
+.demo {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
+.mini {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mini.stop-mini {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.chg { margin: 8px 6px 0 0; }
+
+.qin {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
+}
+
+.qin input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  font: inherit;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.hide { display: none !important; }
+
+/* Tools Bar, Dialogs, Weather section & R5 Onboarding */
+.agrimate-tools-bar {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px 20px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.agrimate-tools-bar button, .agrimate-dialog button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+  border: 1px solid var(--line, #d6e2d8);
+  border-radius: 12px;
+  padding: 8px 14px;
+  background: var(--card, #fff);
+  color: var(--brand-dark, #19541e);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.agrimate-tools-bar button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .agrimate-tools-bar button, .agrimate-dialog button { color: #d8f5da; }
+  .agrimate-tools-bar button[aria-pressed="true"] { color: #b7f0b9; }
+}
+
+.agrimate-dialog {
+  width: min(920px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--line, #d6e2d8);
+  border-radius: 18px;
+  background: var(--card, #fff);
+  color: var(--ink, #1b2a26);
+  padding: 20px;
+}
+
+.agrimate-dialog::backdrop { background: #16251db3; }
+
+.agrimate-dialog header {
+  padding: 0 0 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  grid-template-columns: none;
+}
+
+.agrimate-dialog h2, .agrimate-dialog h3 { margin: 0; }
+
+.agrimate-dialog input, .agrimate-dialog select {
+  padding: 10px;
+  min-height: 44px;
+  border: 1px solid var(--line, #d6e2d8);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--card, #fff);
+  color: var(--ink, #1b2a26);
+}
+
+.directory-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.directory-filters input { flex: 1 1 200px; min-width: 0; }
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+.directory-card { border: 1px solid var(--line, #d6e2d8); border-radius: 14px; padding: 16px; min-width: 0; }
+.directory-card p { margin: 8px 0; }
+.directory-card a { color: var(--brand, #25732b); font-weight: 600; }
+.directory-card details { margin: 10px 0; }
+.agrimate-dialog iframe { width: 100%; height: 68vh; border: 0; border-radius: 10px; }
+
+.agrimate-weather-section {
+  max-width: 1160px;
+  width: calc(100% - 28px);
+  margin: 0 auto 18px;
+  padding: 14px 16px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #d6e2d8);
+  border-radius: 16px;
+}
+
+.agrimate-weather-section h2 { margin: 0 0 10px; color: var(--brand-dark, #19541e); font-size: 1.15rem; }
+@media (prefers-color-scheme: dark) {
+  .agrimate-weather-section h2 { color: #b7f0b9; }
+}
+.agrimate-weather-section iframe { width: 100%; height: 760px; border: 0; border-radius: 10px; display: block; }
+
+/* R5 Onboarding Modal Styling */
+.onboard-dialog {
+  width: min(460px, 94vw);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.onboard-steps-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 8px 0 16px;
+}
+
+.onboard-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.onboard-dot.active {
+  background: var(--brand2);
+  transform: scale(1.25);
+}
+
+.onboard-body {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.onboard-icon {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.onboard-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--brand-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .onboard-body h3 { color: #b7f0b9; }
+}
+
+.onboard-body p {
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+}
+
+.onboard-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.onboard-actions .btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* Tablet & Mobile breakpoints including strict 360px support (R5) */
+@media (max-width: 820px) {
+  header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 14px 14px 6px;
+  }
+  .brand-side, .controls-side { align-items: center; }
+  .langs { justify-content: center; }
+  .other-lang-menu { right: auto; left: 50%; transform: translateX(-50%); }
+  .nav-strip { padding: 6px 14px; justify-content: center; }
+  main { grid-template-columns: 1fr; padding: 10px 14px 32px; }
+  .panel { padding: 16px; }
+  .agrimate-tools-bar { padding: 6px 14px 12px; justify-content: center; }
+}
+
+@media (max-width: 420px) {
+  header { padding: 12px 10px 6px; gap: 10px; }
+  .brand-side h1 { font-size: 1.3rem; }
+  .sub { font-size: 0.85rem; }
+  .langs, .tabs, .mode-bar { gap: 6px; justify-content: center; }
+  .langs button, .tabs button, .mode-btn { padding: 0 11px; font-size: 0.9rem; }
+  .nav-strip { padding: 6px 10px; gap: 8px; }
+  .agrimate-tools-bar { padding: 4px 10px 10px; gap: 6px; }
+  .agrimate-tools-bar button { padding: 6px 11px; font-size: 0.88rem; }
+  main { padding: 8px 10px 28px; gap: 12px; }
+  .panel { padding: 12px; border-radius: 14px; }
+  .agrimate-weather-section { width: calc(100% - 20px); padding: 12px; }
+  .agrimate-weather-section iframe { height: 680px; }
+  .bubble.me { margin-left: 12px; }
+  .row button, .row a { padding: 0 11px; font-size: 0.88rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-side">
+    <h1>Agri<span>mate</span></h1>
+    <p class="sub" id="tag">AI schemes and plant care in your language</p>
+  </div>
+
+  <!-- Centered Agrimate leaf & crop emblem -->
+  <div class="center-icon-wrap">
+    <svg id="ico" width="60" height="60" viewBox="0 0 128 128" role="img" aria-label="Agrimate icon">
+      <defs>
+        <lineargradient id="gTile" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6fdc5c"></stop>
+          <stop offset="0.55" stop-color="#23923f"></stop>
+          <stop offset="1" stop-color="#146b2e"></stop>
+        </lineargradient>
+        <lineargradient id="gSide" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0f5a26"></stop>
+          <stop offset="1" stop-color="#083a18"></stop>
+        </lineargradient>
+        <lineargradient id="gGloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.6"></stop>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+        </lineargradient>
+        <radialgradient id="gSun" cx="0.35" cy="0.3" r="0.75">
+          <stop offset="0" stop-color="#fff6ad"></stop>
+          <stop offset="0.5" stop-color="#ffb62e"></stop>
+          <stop offset="1" stop-color="#ee6f0a"></stop>
+        </radialgradient>
+        <lineargradient id="gLeafL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d8f87a"></stop>
+          <stop offset="0.5" stop-color="#6cc82c"></stop>
+          <stop offset="1" stop-color="#2c8a1b"></stop>
+        </lineargradient>
+        <lineargradient id="gLeafR" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e6fb94"></stop>
+          <stop offset="0.5" stop-color="#7fd63a"></stop>
+          <stop offset="1" stop-color="#34971f"></stop>
+        </lineargradient>
+        <lineargradient id="gSoil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b98036"></stop>
+          <stop offset="1" stop-color="#5e3511"></stop>
+        </lineargradient>
+      </defs>
+      <ellipse cx="64" cy="124" rx="42" ry="3.5" fill="#000" opacity="0.2"></ellipse>
+      <rect x="10" y="16" width="108" height="106" rx="26" fill="url(#gSide)"></rect>
+      <rect x="10" y="10" width="108" height="106" rx="26" fill="url(#gTile)"></rect>
+      <rect x="13.5" y="13.5" width="101" height="99" rx="23" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="2"></rect>
+      <path d="M18 42C18 24 32 14 52 14H76C96 14 110 24 110 42C80 54 48 54 18 42Z" fill="url(#gGloss)"></path>
+      <circle cx="93" cy="30" r="12" fill="url(#gSun)"></circle>
+      <ellipse cx="88.5" cy="25.5" rx="4.5" ry="3" fill="#fff" opacity="0.65"></ellipse>
+      <path d="M26 99C32 85 50 80 64 80C78 80 96 85 102 99C102 103 98 105 94 105H34C30 105 26 103 26 99Z" fill="url(#gSoil)"></path>
+      <path d="M34 90C42 84 52 82 62 82" stroke="#e0b070" stroke-opacity="0.6" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M61 83C61 72 62 62 62 54H67C67 62 68 72 68 83Z" fill="#3fa22a"></path>
+      <path d="M63 66C46 68 32 58 30 41C48 39 64 49 63 66Z" fill="url(#gLeafL)"></path>
+      <path d="M65 68C80 70 93 62 95 48C79 46 64 54 65 68Z" fill="url(#gLeafR)"></path>
+      <path d="M63 66C54 58 44 52 34 46" stroke="#fff" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+      <path d="M65 68C74 62 84 56 90 51" stroke="#fff" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+    </svg>
+  </div>
+
+  <div class="controls-side">
+    <div class="langs" id="langs" role="group" aria-label="Language selector">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="kn" aria-pressed="false">ಕನ್ನಡ</button>
+      <button type="button" data-l="te" aria-pressed="false">తెలుగు</button>
+      <button type="button" data-l="hi" aria-pressed="false">हिंदी</button>
+      <div class="other-lang-wrap">
+        <button type="button" id="otherLangBtn" aria-expanded="false" aria-haspopup="listbox" aria-pressed="false">Other ▾</button>
+        <div id="otherLangMenu" class="other-lang-menu hide" role="listbox" aria-label="Other Indian languages"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-strip">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Main sections">
+    <button type="button" role="tab" data-t="s" aria-pressed="false" id="tabS">Find schemes</button>
+    <button type="button" role="tab" data-t="f" aria-pressed="true" id="tabF">Farmer Doctor</button>
+  </nav>
+  <div class="mode-bar" id="modeBar" role="group" aria-label="Mode selector">
+    <button type="button" class="mode-btn" id="modeAi" data-m="ai" aria-pressed="true">
+      <span id="modeAiLabel">AI</span>
+      <span class="ai-sym" aria-hidden="true">✦</span>
+    </button>
+    <button type="button" class="mode-btn" id="modeMobile" data-m="mobile" aria-pressed="false">Mobile Mode</button>
+    <button type="button" class="mode-btn" id="modeLaptop" data-m="laptop" aria-pressed="false">Laptop Mode</button>
+  </div>
+</div>
+
+<!-- Find Schemes View -->
+<main id="vs" class="hide">
+  <section class="panel" aria-live="polite">
+    <h2 id="askh">Tell us about you</h2>
+    <div id="chat"></div>
+    <div class="opts" id="opts"></div>
+    <div class="say" id="sayBar">
+      <input id="txt" type="text" autocomplete="off" aria-label="Scheme question input" placeholder="Type here or tap mic (e.g. “farmer, 2000”)">
+      <button type="button" class="mic" id="mic" aria-label="Speak">🎤</button>
+      <button type="button" class="go" id="go">Send</button>
+    </div>
+    <div id="schemeSpokenBox" class="spoken-box hide"></div>
+    <div class="audio-box" id="schemeAudioBox">
+      <div class="audio-controls">
+        <button type="button" class="rec-btn" id="schemeRecBtn">⏺ <span id="schemeRecTxt">Record Audio</span></button>
+        <button type="button" class="go" id="schemeSendAudioBtn">🎧 <span id="schemeSendAudioTxt">Send Record</span></button>
+        <button type="button" class="quiet-btn" id="schemeQuietBtn" aria-pressed="true">🔇 <span id="schemeQuietTxt">No Disturbance</span></button>
+        <button type="button" class="mini" id="schemeClearAudioBtn">Clear Audio</button>
+      </div>
+      <div id="schemeRecStatus" class="note" style="margin-top:8px;"></div>
+      <audio id="schemeAudioPlayer" controls="" class="hide"></audio>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section class="panel">
+    <h2 id="resh">Schemes for you</h2>
+    <div class="cards" id="cards"></div>
+    <button type="button" class="ghost" id="again" style="margin-top: 14px; display: none;">Start again</button>
+  </section>
+</main>
+
+<!-- Farmer Doctor View -->
+<main id="vf" class="">
+  <section class="panel">
+    <h2 id="fh">Describe the plant or crop problem</h2>
+
+    <label for="crop" id="cropL">Plant or crop</label>
+    <select id="crop"></select>
+    <div id="autoCropBadge" class="auto-crop-pill"></div>
+
+    <label id="photoL" for="photo">Photo of the problem</label>
+    <label class="drop" for="photo">
+      <span id="dropT">Tap to take or upload a photo</span>
+      <img id="prev" alt="Selected leaf preview" class="hide">
+    </label>
+    <input type="file" id="photo" accept="image/*" capture="environment" class="hide">
+
+    <label id="symL">Select one or more symptoms you see</label>
+    <div class="chips" id="chips" role="group" aria-label="Symptoms"></div>
+
+    <div class="qin">
+      <input id="symtxt" type="text" autocomplete="off" aria-label="Symptoms or plant name" placeholder="Type symptoms or plant/crop name…">
+      <button type="button" class="mic" id="symmic" aria-label="Speak">🎤</button>
+      <button type="button" class="go" id="symgo">Send</button>
+    </div>
+    <div id="doctorSpokenBox" class="spoken-box hide"></div>
+
+    <button type="button" class="go" id="analyze" style="margin-top:16px;width:100%">Check plant / crop</button>
+    <p class="note" id="fnote"></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2 id="fres">Diagnosis and advice</h2>
+    <div id="out"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var GEMINI_API_KEY = "";
+  var GEMINI_MODEL = "gemini-3-flash-preview";
+
+  var L = "en";
+  var layoutMode = "ai";
+  var noDisturbance = true;
+  var autoReadAloud = true; // R5: Enabled by default for low-literacy farmers
+  var step = 0;
+  var ans = {};
+  var aiSchemesResult = null;
+  var schemeSourceResults = null;
+  var schemeSourceLanguage = L;
+  var schemeTranslationRequestId = 0;
+  var selectedSyms = [];
+  var customSymptoms = [];
+  var customCropEntry = null;
+  var uploadedPhotoDataUrl = "";
+  var photoDetectedSyms = [];
+  var lastDiagnosisData = null;
+
+  var userGpsCoords = null;
+  var userPlaceName = "";
+  var nearbyRealShops = [];
+
+  var schemeMediaRecorder = null;
+  var schemeAudioChunks = [];
+  var schemeAudioBlob = null;
+  var schemeAudioUrl = null;
+  var isSchemeRecording = false;
+  var schemeAudioDetectedSignal = false;
+  var schemeAudioCtx = null;
+  var schemeAnalyser = null;
+  var schemeAnimFrame = null;
+  var schemePeakLevel = 0;
+  var schemeSpeechRec = null;
+  var schemeAudioTranscript = "";
+  var lastSpokenSchemeText = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var OTHER_INDIAN_LANGUAGES = [
+    { code: "ta", native: "தமிழ்", en: "Tamil", bcp: "ta-IN" },
+    { code: "ml", native: "മലയാളം", en: "Malayalam", bcp: "ml-IN" },
+    { code: "mr", native: "मराठी", en: "Marathi", bcp: "mr-IN" },
+    { code: "gu", native: "ગુજરાતી", en: "Gujarati", bcp: "gu-IN" },
+    { code: "bn", native: "বাংলা", en: "Bengali", bcp: "bn-IN" },
+    { code: "pa", native: "ਪੰਜਾਬੀ", en: "Punjabi", bcp: "pa-IN" },
+    { code: "or", native: "ଓଡ଼ିଆ", en: "Odia", bcp: "or-IN" },
+    { code: "as", native: "অসমীয়া", en: "Assamese", bcp: "as-IN" },
+    { code: "ur", native: "اردو", en: "Urdu", bcp: "ur-IN" },
+    { code: "kok", native: "कोंकणी", en: "Konkani", bcp: "kok-IN" },
+    { code: "mni", native: "মৈতৈলোন্", en: "Manipuri", bcp: "mni-IN" },
+    { code: "ne", native: "नेपाली", en: "Nepali", bcp: "ne-NP" },
+    { code: "brx", native: "बड़ो", en: "Bodo", bcp: "hi-IN" },
+    { code: "doi", native: "डोगरी", en: "Dogri", bcp: "hi-IN" },
+    { code: "ks", native: "کٲشُر", en: "Kashmiri", bcp: "ur-IN" },
+    { code: "mai", native: "मैथिली", en: "Maithili", bcp: "hi-IN" },
+    { code: "sat", native: "ᱥᱟᱱᱛᱟᱲᱤ", en: "Santali", bcp: "hi-IN" },
+    { code: "sd", native: "سنڌي", en: "Sindhi", bcp: "sd-IN" },
+    { code: "sa", native: "संस्कृतम्", en: "Sanskrit", bcp: "sa-IN" }
+  ];
+
+  var LANG_NAMES = {
+    en: "English",
+    kn: "Kannada (ಕನ್ನಡ)",
+    te: "Telugu (తెలుగు)",
+    hi: "Hindi (हिंदी)"
+  };
+  OTHER_INDIAN_LANGUAGES.forEach(function (item) {
+    LANG_NAMES[item.code] = item.en + " (" + item.native + ")";
+  });
+
+  var LANG_FALLBACK_MAP = {
+    kok: "mr", mai: "hi", ne: "hi", brx: "hi", doi: "hi", sa: "hi",
+    ks: "ur", sd: "ur", mni: "bn", sat: "bn"
+  };
+
+  function tr(obj) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    if (obj[L]) return obj[L];
+    var fb = LANG_FALLBACK_MAP[L];
+    if (fb && obj[fb]) return obj[fb];
+    return obj.en || "";
+  }
+
+  var T = {
+    otherBtn: { en: "Other ▾", kn: "ಇತರೆ ▾", te: "ఇతర ▾", hi: "अन्य ▾" },
+    dirBtn: { en: "Scheme directory", kn: "ಯೋಜನೆಗಳ ಪಟ್ಟಿ", te: "పథకాల డైరెక్టరీ", hi: "योजना निर्देशिका" },
+    toolsBtn: { en: "Crop and soil tools", kn: "ಬೆಳೆ ಮತ್ತು ಮಣ್ಣು ಸಾಧನಗಳು", te: "పంట & మట్టి సాధనాలు", hi: "फसल और मिट्टी उपकरण" },
+    weatherBtn: { en: "తెలుగు Weather & Mandi", kn: "ಹವಾಮಾನ ಮತ್ತು ಮಾರುಕಟ್ಟೆ", te: "వాతావరణం & మార్కెట్", hi: "मौसम और मंडी" },
+    weatherHeading: { en: "తెలుగు Weather & Market Prices", kn: "ಹವಾಮಾನ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು", te: "తెలుగు వాతావరణం & మార్కెట్ ధరలు", hi: "मौसम और मंडी भाव" },
+    guideBtn: { en: "Guide", kn: "ಮಾರ್ಗದರ್ಶಿ", te: "మార్గదర్శి", hi: "गाइड" },
+    readAloudOn: { en: "Read Aloud: ON", kn: "ಓದಿ ಹೇಳುವುದು: ಆನ್", te: "చదివి వినిపించు: ఆన్", hi: "बोलकर पढ़ें: चालू" },
+    readAloudOff: { en: "Read Aloud: OFF", kn: "ಓದಿ ಹೇಳುವುದು: ಆಫ್", te: "చదివి వినిపించు: ఆఫ్", hi: "बोलकर पढ़ें: बंद" },
+    closeBtn: { en: "Close", kn: "ಮುಚ್ಚಿ", te: "మూసివేయి", hi: "बंद करें" },
+    searchPh: { en: "Search schemes, benefits or documents", kn: "ಯೋಜನೆಗಳು, ಪ್ರಯೋಜನ ಅಥವಾ ದಾಖಲೆ ಹುಡುಕಿ", te: "పథకాలు, ప్రయోజనాలు లేదా పత్రాలను వెతకండి", hi: "योजनाएं, लाभ या दस्तावेज़ खोजें" },
+    allLevels: { en: "All levels", kn: "ಎಲ್ಲಾ ಹಂತಗಳು", te: "అన్ని స్థాయిలు", hi: "सभी स्तर" },
+    schemesCount: { en: "schemes", kn: "ಯೋಜನೆಗಳು", te: "పథకాలు", hi: "योजनाएं" },
+    reqDocs: { en: "Required documents", kn: "ಅಗತ್ಯ ದಾಖಲೆಗಳು", te: "అవసరమైన పత్రాలు", hi: "आवश्यक दस्तावेज़" },
+    appSteps: { en: "Application steps", kn: "ಅರ್ಜಿ ಹಂತಗಳು", te: "దరఖాస్తు దశలు", hi: "आवेदन चरण" },
+    officialPortal: { en: "Visit official portal ↗", kn: "ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗೆ ಭೇಟಿ ನೀಡಿ ↗", te: "అధికారిక పోర్టల్ చూడండి ↗", hi: "आधिकारिक पोर्टल देखें ↗" },
+    tag: {
+      en: "AI schemes and plant care in your language",
+      kn: "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ AI ಯೋಜನೆಗಳು ಮತ್ತು ಗಿಡ-ಬೆಳೆ ಆರೈಕೆ",
+      te: "మీ భాషలో AI పథకాలు, మొక్కల సంరక్షణ",
+      hi: "अपनी भाषा में AI योजनाएं और पौधा देखभाल"
+    },
+    modeAi: { en: "AI", kn: "AI", te: "AI", hi: "AI" },
+    modeMobile: { en: "Mobile Mode", kn: "ಮೊಬೈಲ್ ಮೋಡ್", te: "మొబైల్ మోడ్", hi: "मोबाइल मोड" },
+    modeLaptop: { en: "Laptop Mode", kn: "ಲ್ಯಾಪ್‌ಟಾಪ್ ಮೋಡ್", te: "ల్యాప్‌టాప్ మోడ్", hi: "लैपटॉप मोड" },
+    noDisturbance: { en: "No Disturbance", kn: "ಅಡೆತಡೆ ರಹಿತ", te: "అంతరాయం లేదు", hi: "बिना रुकावट" },
+    tabS: { en: "Find schemes", kn: "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ", te: "పథకాలు", hi: "योजनाएं" },
+    tabF: { en: "Farmer Doctor", kn: "ರೈತ ವೈದ್ಯ", te: "రైతు డాక్టర్", hi: "किसान डॉक्टर" },
+    askh: { en: "Tell us about you", kn: "ನಿಮ್ಮ ಬಗ್ಗೆ ತಿಳಿಸಿ", te: "మీ గురించి చెప్పండి", hi: "अपने बारे में बताइए" },
+    resh: { en: "Schemes for you", kn: "ನಿಮಗೆ ಸೂಕ್ತವಾದ ಯೋಜನೆಗಳು", te: "మీకు సరిపోయే పథకాలు", hi: "आपके लिए योजनाएं" },
+    chg: { en: "Change", kn: "ಬದಲಾಯಿಸಿ", te: "మార్చు", hi: "बदलें" },
+    typeAns: {
+      en: "Type answer or number (e.g. 2000, 3000)…",
+      kn: "ಉತ್ತರ ಅಥವಾ ಸಂಖ್ಯೆ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: 2000, 3000)…",
+      te: "జవాబు లేదా సంఖ్య రాయండి (ఉదా: 2000, 3000)…",
+      hi: "उत्तर या संख्या लिखें (जैसे: 2000, 3000)…"
+    },
+    typeSym: {
+      en: "Type symptoms or plant/crop name…",
+      kn: "ಲಕ್ಷಣಗಳು ಅಥವಾ ಗಿಡ/ಬೆಳೆಯ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ…",
+      te: "లక్షణాలు లేదా మొక్క/పంట పేరు రాయండి…",
+      hi: "लक्षण या पौधे/फसल का नाम लिखें…"
+    },
+    ph: {
+      en: "Type here or tap mic (e.g. “farmer, 2000”)",
+      kn: "ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮೈಕ್ ಒತ್ತಿ (ಉದಾ: “ರೈತ, 2000”)",
+      te: "ఇక్కడ రాయండి లేదా మైక్ నొక్కండి (ఉదా: “రైతు, 2000”)",
+      hi: "यहाँ लिखें या माइक दबाएं (जैसे: “किसान, 2000”)"
+    },
+    go: { en: "Send", kn: "ಕಳುಹಿಸಿ", te: "పంపు", hi: "भेजें" },
+    sendRecord: { en: "Send Record", kn: "ರೆಕಾರ್ಡ್ ಕಳುಹಿಸಿ", te: "రికార్డ్ పంపండి", hi: "रिकॉर्ड भेजें" },
+    listen: { en: "Listen", kn: "ಕೇಳಿ", te: "వినండి", hi: "सुनें" },
+    stop: { en: "Stop", kn: "ನಿಲ್ಲಿಸಿ", te: "ఆపు", hi: "रोकें" },
+    apply: { en: "Apply", kn: "ಅರ್ಜಿ ಸಲ್ಲಿಸಿ", te: "దరఖాస్తు", hi: "आवेदन" },
+    again: { en: "Start again", kn: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ", te: "మళ్ళీ మొదలు", hi: "फिर से शुरू करें" },
+    docs: { en: "Documents", kn: "ದಾಖಲೆಗಳು", te: "పత్రాలు", hi: "दस्तावेज़" },
+    spokenLbl: { en: "You said", kn: "ನೀವು ಹೇಳಿದ್ದು", te: "మీరు చెప్పింది", hi: "आपने कहा" },
+    autoCropSelected: { en: "Crop in diagnosis", kn: "ನಿರ್ಣಯದಲ್ಲಿರುವ ಬೆಳೆ", te: "నిర్ధారణలోని పంట", hi: "निदान में फसल" },
+    empty: { en: "Your matching schemes will appear here.", kn: "ನಿಮಗೆ ಹೊಂದುವ ಯೋಜನೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.", te: "మీకు సరిపోయే పథకాలు ఇక్కడ కనిపిస్తాయి.", hi: "आपके लिए मिलती योजनाएं यहाँ दिखेंगी।" },
+    none: { en: "No matching scheme found. Try changing your answers.", kn: "ಯಾವುದೇ ಯೋಜನೆ ಹೊಂದಿಕೆಯಾಗಿಲ್ಲ. ಉತ್ತರಗಳನ್ನು ಬದಲಾಯಿಸಿ ನೋಡಿ.", te: "సరిపోయేది లేదు. జవాబులు మార్చి చూడండి.", hi: "कोई मेल नहीं मिला। उत्तर बदलकर देखें।" },
+    note: { en: "AI reads what you say in audio, shows your spoken words, selects matching options, and recommends schemes.", kn: "ಆಡಿಯೋದಲ್ಲಿ ನೀವು ಹೇಳಿದ್ದನ್ನು AI ಓದಿ, ನಿಮ್ಮ ಮಾತುಗಳನ್ನು ತೋರಿಸಿ, ಹೊಂದುವ ಆಯ್ಕೆಗಳನ್ನು ಆರಿಸಿ ಯೋಜನೆಗಳನ್ನು ಸೂಚಿಸುತ್ತದೆ.", te: "ఆడియోలో మీరు చెప్పింది AI చదివి, మీ మాటలను చూపి, సరిపోయే ఎంపికలను ఎంచుకుని పథకాలను సూచిస్తుంది.", hi: "ऑडियो में आपने जो कहा उसे AI पढ़ता है, आपके शब्द दिखाता है, विकल्प चुनता है और योजनाएं बताता है।" },
+    schemeRecIdle: { en: "Speak or record audio (occupation, numbers like 2000 or 3000, or age) and AI will display your words and pick matching schemes.", kn: "ಆಡಿಯೋ ಮಾತನಾಡಿ ಅಥವಾ ರೆಕಾರ್ಡ್ ಮಾಡಿ.", te: "ఆడియో మాట్లాడండి లేదా రికార్డ్ చేయండి.", hi: "ऑडियो बोलें या रिकॉर्ड करें।" },
+    schemeRecActive: { en: "Listening… Speak clearly (e.g. “farmer, 2000”).", kn: "ಕೇಳುತ್ತಿದೆ…", te: "వింటోంది…", hi: "सुन रहा है…" },
+    schemeRecValid: { en: "Audio ready!", kn: "ಆಡಿಯೋ ಸಿದ್ಧವಾಗಿದೆ!", te: "ఆడియో సిద్ధం!", hi: "ऑडियो तैयार!" },
+    recStart: { en: "Record Audio", kn: "ಆಡಿಯೋ ರೆಕಾರ್ಡ್ ಮಾಡಿ", te: "ఆడియో రికార్డ్ చేయండి", hi: "ऑडियो रिकॉर्ड करें" },
+    recStop: { en: "Stop Recording", kn: "ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ", te: "రికార్డింగ్ ఆపండి", hi: "रिकॉर्डिंग रोकें" },
+    clearAudio: { en: "Clear Audio", kn: "ಆಡಿಯೋ ಅಳಿಸಿ", te: "ఆడియో తొలగించండి", hi: "ऑडियो हटाएं" },
+    fh: { en: "Describe the plant or crop problem", kn: "ಗಿಡ ಅಥವಾ ಬೆಳೆ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ", te: "మొక్క లేదా పంట సమస్యను వివరించండి", hi: "पौधे या फसल की समस्या बताइए" },
+    cropL: { en: "Plant or crop", kn: "ಗಿಡ ಅಥವಾ ಬೆಳೆ", te: "మొక్క లేదా పంట", hi: "पौधा या फसल" },
+    photoL: { en: "Photo of the problem", kn: "ಸಮಸ್ಯೆಯ ಫೋಟೋ", te: "సమస్య ఫోటో", hi: "समस्या की फोटो" },
+    dropT: { en: "Tap to take or upload a photo", kn: "ಫೋಟೋ ತೆಗೆಯಲು ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಒತ್ತಿ", te: "ఫోటో తీయడానికి లేదా అప్‌లోడ్ చేయడానికి నొక్కండి", hi: "फोटो लेने या अपलोड करने के लिए टैप करें" },
+    symL: { en: "Select one or more symptoms you see", kn: "ನಿಮಗೆ ಕಾಣಿಸುವ ಒಂದು ಅಥವಾ ಹೆಚ್ಚು ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ", te: "మీకు కనిపించే ఒకటి లేదా అంతకంటే ఎక్కువ లక్షణాలను ఎంచుకోండి", hi: "आपको दिखने वाले एक या अधिक लक्षण चुनें" },
+    photoOnlyNote: { en: "AI evaluated your uploaded photo for visual plant and crop problem guidance.", kn: "ನೀವು ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಫೋಟೋವನ್ನು AI ವಿಶ್ಲೇಷಿಸಿದೆ.", te: "మీరు అప్‌లోడ్ చేసిన ఫోటోను AI విశ్లేషించింది.", hi: "आपकी अपलोड की गई फोटो का AI विश्लेषण किया गया।" },
+    analyze: { en: "Check plant / crop", kn: "ಗಿಡ / ಬೆಳೆ ಪರೀಕ್ಷಿಸಿ", te: "మొక్క / పంట చూడండి", hi: "पौधा / फसल जांचें" },
+    fres: { en: "Diagnosis and advice", kn: "ನಿರ್ಣಯ ಮತ್ತು ಸಲಹೆ", te: "నిర్ధారణ, సలహా", hi: "निदान और सलाह" },
+    fnote: { en: "AI guidance for all plants, vegetables, fruits, flowers, indoor/pot plants, herbs, trees, and crops from photo, symptoms, or text.", kn: "ಫೋಟೋ, ಲಕ್ಷಣಗಳು ಅಥವಾ ಪಠ್ಯದಿಂದ ಎಲ್ಲಾ ಗಿಡಗಳು ಮತ್ತು ಬೆಳೆಗಳಿಗೆ AI ಮಾರ್ಗದರ್ಶನ.", te: "ఫోటో, లక్షణాలు లేదా టెక్స్ట్ నుండి అన్ని మొక్కలు మరియు పంటలకు AI సూచన.", hi: "फोटो, लक्षणों या टेक्स्ट से सभी पौधों और फसलों के लिए AI मार्गदर्शन।" },
+    fempty: { en: "Your plant or crop diagnosis will appear here.", kn: "ನಿಮ್ಮ ಗಿಡ ಅಥವಾ ಬೆಳೆ ನಿರ್ಣಯ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.", te: "మీ మొక్క లేదా పంట నిర్ధారణ ఇక్కడ కనిపిస్తుంది.", hi: "आपका पौधा या फसल निदान यहाँ दिखेगा।" },
+    sevN: { en: "Severity", kn: "ತೀವ್ರತೆ", te: "తీవ్రత", hi: "गंभीरता" },
+    overallSev: { en: "Overall severity", kn: "ಒಟ್ಟಾರೆ ತೀವ್ರತೆ", te: "మొత్తం తీవ్రత", hi: "कुल गंभीरता" },
+    selectedSymsLbl: { en: "Symptoms in diagnosis", kn: "ನಿರ್ಣಯದಲ್ಲಿರುವ ಲಕ್ಷಣಗಳು", te: "నిర్ధారణలోని లక్షణాలు", hi: "निदान में लक्षण" },
+    sev: {
+      low: { en: "Low", kn: "ಕಡಿಮೆ", te: "తక్కువ", hi: "कम" },
+      medium: { en: "Medium", kn: "ಮಧ್ಯಮ", te: "మధ్యస్థం", hi: "मध्यम" },
+      high: { en: "High", kn: "ಹೆಚ್ಚು", te: "ఎక్కువ", hi: "अधिक" }
+    },
+    hToday: { en: "What to do today", kn: "ಇಂದು ಏನು ಮಾಡಬೇಕು", te: "ఈరోజు ఏం చేయాలి", hi: "आज क्या करें" },
+    hOrg: { en: "Low-cost and organic options", kn: "ಕಡಿಮೆ ವೆಚ್ಚದ ಮತ್ತು ಸಾವಯವ ವಿಧಾನಗಳು", te: "తక్కువ ఖర్చు, సేంద్రీయ మార్గాలు", hi: "कम खर्च और जैविक उपाय" },
+    hChem: { en: "Chemical options (only if needed)", kn: "ರಾಸಾಯನಿಕ ಔಷಧಗಳು (ಅಗತ್ಯವಿದ್ದರೆ ಮಾತ್ರ)", te: "రసాయన మందులు (అవసరమైతేనే)", hi: "रासायनिक दवाएं (जरूरत हो तो)" },
+    buyOnline: { en: "Buy online", kn: "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಖರೀದಿಸಿ", te: "ఆన్‌లైన్‌లో కొనండి", hi: "ऑनलाइन खरीदें" },
+    hBuy: { en: "Where to buy", kn: "ಎಲ್ಲಿ ಖರೀದಿಸಬೇಕು", te: "ఎక్కడ కొనాలి", hi: "कहां से खरीदें" },
+    locInputPh: { en: "Enter village, taluk or district…", kn: "ಗ್ರಾಮ, ತಾಲೂಕು ಅಥವಾ ಜಿಲ್ಲೆ ನಮೂದಿಸಿ…", te: "గ్రామం, మండలం లేదా జిల్లా నమోదు చేయండి…", hi: "गांव, तालुका या जिला लिखें…" },
+    setLocBtn: { en: "Set Location", kn: "ಸ್ಥಳ ಹೊಂದಿಸಿ", te: "లొకేషన్ సెట్ చేయండి", hi: "स्थान सेट करें" },
+    hSafe: { en: "Safety first", kn: "ಸುರಕ್ಷತೆ ಮೊದಲು", te: "భద్రత ముఖ్యం", hi: "सुरक्षा पहले" },
+    safe: { en: "Wear gloves, a mask and full sleeves. Keep chemicals away from children, pets, and food. Follow the label exactly. Never mix pesticides yourself. Check the waiting period before harvest.", kn: "ಕೈಗವಸು, ಮಾಸ್ಕ್ ಮತ್ತು ಪೂರ್ಣ ತೋಳಿನ ಬಟ್ಟೆ ಧರಿಸಿ. ಔಷಧಗಳನ್ನು ಮಕ್ಕಳು, ಸಾಕುಪ್ರಾಣಿಗಳು ಮತ್ತು ಆಹಾರದಿಂದ ದೂರವಿಡಿ.", te: "చేతి తొడుగులు, మాస్క్, పొడవు చేతుల దుస్తులు ధరించండి. మందులను పిల్లలు, పెంపుడు జంతువులు, ఆహారానికి దూరంగా ఉంచండి. లేబుల్ సూచనలు పాటించండి.", hi: "दस्ताने, मास्क और पूरी बाजू के कपड़े पहनें। दवाएं बच्चों, पालतू जानवरों और खाने से दूर रखें। लेबल के निर्देश मानें।" },
+    disc: { en: "Guidance only, not a final diagnosis. Confirm with your agriculture officer, nursery specialist, or Krishi Vigyan Kendra before spraying.", kn: "ಇದು ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ, ಅಂತಿಮ ನಿರ್ಣಯವಲ್ಲ.", te: "ఇది సూచన మాత్రమే. పిచికారీ ముందు వ్యవసాయ అధికారి లేదా కృషి విజ్ఞాన కేంద్రాన్ని సంప్రదించండి.", hi: "यह केवल सुझाव है, अंतिम निदान नहीं। छिड़काव से पहले कृषि अधिकारी से पुष्टि करें।" },
+    band: { en: "Check the colour band on the label:", kn: "ಲೇಬಲ್ ಮೇಲಿನ ಬಣ್ಣದ ಪಟ್ಟಿಯನ್ನು ಪರಿಶೀಲಿಸಿ:", te: "లేబుల్‌పై రంగు బ్యాండ్ చూడండి:", hi: "लेबल पर रंग पट्टी देखें:" },
+    toxicityRed: { en: "Red — Extremely toxic", kn: "ಕೆಂಪು — ಅತ್ಯಂತ ವಿಷಕಾರಿ", te: "ఎరుపు — అత్యంత విషపూరితం", hi: "लाल — अत्यंत विषैला" },
+    toxicityYellow: { en: "Yellow — Highly toxic", kn: "ಹಳದಿ — ಹೆಚ್ಚು ವಿಷಕಾರಿ", te: "పసుపు — అధిక విషపూరితం", hi: "पीला — अत्यधिक विषैला" },
+    toxicityBlue: { en: "Blue — Moderately toxic", kn: "ನೀಲಿ — ಮಧ್ಯಮ ವಿಷಕಾರಿ", te: "నీలం — మధ్యస్థ విషపూరితం", hi: "नीला — मध्यम विषैला" },
+    toxicityGreen: { en: "Green — Slightly toxic", kn: "ಹಸಿರು — ಸ್ವಲ್ಪ ವಿಷಕಾರಿ", te: "ఆకుపచ్చ — స్వల్ప విషపూరితం", hi: "हरा — थोड़ा विषैला" },
+    openMaps: { en: "Open in Google Maps", kn: "Google Maps ನಲ್ಲಿ ತೆರೆಯಿರಿ", te: "Google Mapsలో తెరవండి", hi: "Google Maps में खोलें" },
+    price: { en: "Approximate price: verify at local agro or nursery store", kn: "ಅಂದಾಜು ಬೆಲೆ: ಸ್ಥಳೀಯ ಕೃಷಿ ಮಳಿಗೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ", te: "సుమారు ధర: స్థానిక అగ్రో దుకాణంలో చూడండి", hi: "अनुमानित कीमत: स्थानीय कृषि केंद्र पर जांचें" },
+    shopT: { en: "Authorized Agro & Plant Care Center", kn: "ಅಧಿಕೃತ ಕೃಷಿ ಕೇಂದ್ರ", te: "అధీకృత అగ్రో & మొక్కల సంరక్షణ కేంద్రం", hi: "अधिकृत कृषि एवं पौधा देखभाल केंद्र" },
+    near: { en: "Find shops & nurseries near me", kn: "ನನ್ನ ಹತ್ತಿರದ ಮಳಿಗೆಗಳನ್ನು ಹುಡುಕಿ", te: "నా దగ్గర షాపులు, నర్సరీలు", hi: "मेरे पास की दुकानें और नर्सरी" },
+    gpsTrackBtn: { en: "Track my GPS location", kn: "ನನ್ನ GPS ಸ್ಥಳವನ್ನು ಪತ್ತೆಹಚ್ಚಿ", te: "నా GPS లొకేషన్ గుర్తించండి", hi: "मेरी GPS लोकेशन ट्रैक करें" },
+    gpsReady: { en: "GPS location active", kn: "GPS ಸ್ಥಳ ಸಕ್ರಿಯವಾಗಿದೆ", te: "GPS లొకేషన్ యాక్టివ్‌గా ఉంది", hi: "GPS लोकेशन सक्रिय है" },
+    chk: { en: "AI is analyzing your plant or crop details and preparing advice…", kn: "AI ಸಲಹೆ ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…", te: "AI సలహా సిద్ధం చేస్తోంది…", hi: "AI सलाह तैयार कर रहा है…" }
+  };
+
+  // Expose translation helpers for the R5 Tools Bar / Directory / Onboarding script
+  window.AGRIMATE_TR = tr;
+  window.AGRIMATE_T = T;
+  window.AGRIMATE_GET_LANG = function () { return L; };
+  window.AGRIMATE_SPEAK = speak;
+  window.AGRIMATE_STOP_SPEAK = stopSpeaking;
+  window.AGRIMATE_IS_AUTO_READ = function () { return autoReadAloud; };
+  window.AGRIMATE_SET_AUTO_READ = function (val) { autoReadAloud = !!val; };
+
+  var BASE_CROPS = [
+    { v: "Paddy", l: { en: "Paddy (Rice)", kn: "ಭತ್ತ", te: "వరి", hi: "धान" } },
+    { v: "Cotton", l: { en: "Cotton", kn: "ಹತ್ತಿ", te: "పత్తి", hi: "कपास" } },
+    { v: "Chilli", l: { en: "Chilli (Vegetable)", kn: "ಮೆಣಸಿನಕಾಯಿ", te: "మిర్చి", hi: "मिर्च" } },
+    { v: "Groundnut", l: { en: "Groundnut", kn: "ಶೇಂಗಾ (ನೆಲಗಡಲೆ)", te: "వేరుశనగ", hi: "मूंगफली" } },
+    { v: "Maize", l: { en: "Maize (Corn)", kn: "ಮೆಕ್ಕೆಜೋಳ", te: "మొక్కజొన్న", hi: "मक्का" } },
+    { v: "Tomato", l: { en: "Tomato (Vegetable)", kn: "ಟೊಮೇಟೊ", te: "టమాటా", hi: "टमाटर" } },
+    { v: "Sugarcane", l: { en: "Sugarcane", kn: "ಕಬ್ಬು", te: "చెరకు", hi: "गन्ना" } },
+    { v: "Banana", l: { en: "Banana (Fruit)", kn: "ಬಾಳೆ", te: "అరటి", hi: "केला" } },
+    { v: "Brinjal", l: { en: "Brinjal / Eggplant (Vegetable)", kn: "ಬದನೆಕಾಯಿ", te: "వంకాయ", hi: "बैंगन" } },
+    { v: "Okra", l: { en: "Okra / Lady's Finger (Vegetable)", kn: "ಬೆಂಡೆಕಾಯಿ", te: "బెండకాయ", hi: "भिंडी" } },
+    { v: "Potato", l: { en: "Potato (Vegetable)", kn: "ಆಲೂಗಡ್ಡೆ", te: "బంగాళాదుంప", hi: "आलू" } },
+    { v: "Onion", l: { en: "Onion (Vegetable)", kn: "ಈರುಳ್ಳಿ", te: "ఉల్లిపాయ", hi: "प्याज" } },
+    { v: "Mango", l: { en: "Mango (Fruit Tree)", kn: "ಮಾವಿನ ಮರ", te: "మామిడి చెట్టు", hi: "आम का पेड़" } },
+    { v: "Papaya", l: { en: "Papaya (Fruit)", kn: "ಪಪ್ಪಾಯಿ", te: "బొప్పాయి", hi: "पपीता" } },
+    { v: "Guava", l: { en: "Guava (Fruit Tree)", kn: "ಸೀಬೆ / ಪೇರಳೆ", te: "జామ చెట్టు", hi: "अमरूद" } },
+    { v: "Rose", l: { en: "Rose (Flower)", kn: "ಗುಲಾಬಿ", te: "గులాబీ", hi: "गुलाब" } },
+    { v: "Marigold", l: { en: "Marigold (Flower)", kn: "ಚೆಂಡು ಹೂವು", te: "బంతి పువ్వు", hi: "गेंदा" } },
+    { v: "Hibiscus", l: { en: "Hibiscus / Shoeblack (Flower)", kn: "ದಾಸವಾಳ", te: "మందార", hi: "गुड़हल" } },
+    { v: "Jasmine", l: { en: "Jasmine (Flower)", kn: "ಮಲ್ಲಿಗೆ", te: "మల్లె", hi: "चमेली" } },
+    { v: "MoneyPlant", l: { en: "Money Plant (Indoor / Pot)", kn: "ಮನಿ ಪ್ಲಾಂಟ್", te: "మనీ ప్లాంట్", hi: "मनी प्लांट" } },
+    { v: "Tulsi", l: { en: "Tulsi / Holy Basil (Herb)", kn: "ತುಳಸಿ", te: "తులసి", hi: "तुलसी" } },
+    { v: "Neem", l: { en: "Neem (Tree)", kn: "ಬೇವಿನ ಮರ", te: "వేప చెట్టు", hi: "नीम" } },
+    { v: "Coconut", l: { en: "Coconut (Tree)", kn: "ತೆಂಗಿನ ಮರ", te: "కొబ్బరి చెట్టు", hi: "नारियल" } }
+  ];
+
+  function getAllCrops() {
+    var list = BASE_CROPS.slice();
+    if (customCropEntry && customCropEntry.v) {
+      var exists = list.some(function (c) { return c.v.toLowerCase() === customCropEntry.v.toLowerCase(); });
+      if (!exists) list.unshift(customCropEntry);
+    }
+    return list;
+  }
+
+  var Q = [
+    {
+      k: "occ",
+      q: { en: "Who are you?", kn: "ನೀವು ಯಾರು?", te: "మీరు ఎవరు?", hi: "आप कौन हैं?" },
+      o: [
+        ["farmer", { en: "Farmer", kn: "ರೈತ / ರೈತ ಮಹಿಳೆ", te: "రైతు", hi: "किसान" }],
+        ["student", { en: "Student", kn: "ವಿದ್ಯಾರ್ಥಿ", te: "విద్యార్థి", hi: "छात्र" }],
+        ["woman", { en: "Woman / family", kn: "ಮಹಿಳೆ / ಕುಟುಂಬ", te: "మహిళ / కుటుంబం", hi: "महिला / परिवार" }],
+        ["biz", { en: "Small business", kn: "ಸಣ್ಣ ಉದ್ಯಮ", te: "చిన్న వ్యాపారం", hi: "छोटा व्यवसाय" }],
+        ["other", { en: "Other", kn: "ಇತರೆ", te: "ఇతర", hi: "अन्य" }]
+      ]
+    },
+    {
+      k: "inc",
+      q: { en: "Yearly family income?", kn: "ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ?", te: "కుటుంబ వార్షిక ఆదాయం?", hi: "परिवार की सालाना आय?" },
+      o: [
+        ["low", { en: "Below ₹3 lakh", kn: "₹3 ಲಕ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ", te: "₹3 లక్షల కంటే తక్కువ", hi: "₹3 लाख से कम" }],
+        ["high", { en: "₹3 lakh or more", kn: "₹3 ಲಕ್ಷ ಅಥವಾ ಹೆಚ್ಚು", te: "₹3 లక్షలు లేదా ఎక్కువ", hi: "₹3 लाख या अधिक" }]
+      ]
+    },
+    {
+      k: "age",
+      q: { en: "Your age group?", kn: "ನಿಮ್ಮ ವಯಸ್ಸಿನ ಗುಂಪು?", te: "మీ వయస్సు?", hi: "आपकी आयु?" },
+      o: [
+        ["u18", { en: "Under 18", kn: "18 ವರ್ಷದೊಳಗೆ", te: "18 లోపు", hi: "18 से कम" }],
+        ["adult", { en: "18–59", kn: "18–59", te: "18–59", hi: "18–59" }],
+        ["senior", { en: "60 or above", kn: "60 ಅಥವಾ ಮೇಲ್ಪಟ್ಟು", te: "60 లేదా ఎక్కువ", hi: "60 या अधिक" }]
+      ]
+    }
+  ];
+
+  var SCHEME_CATALOG = [
+    {
+      occ: ["farmer"],
+      name: { en: "PM-KISAN", kn: "ಪಿಎಂ-ಕಿಸಾನ್", te: "పీఎం-కిసాన్", hi: "पीएम-किसान" },
+      benefit: { en: "₹6,000 a year to eligible farmer families, paid in three instalments.", kn: "ಅರ್ಹ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ವಾರ್ಷಿಕ ₹6,000, ಮೂರು ಕಂತುಗಳಲ್ಲಿ ನೀಡಲಾಗುತ್ತದೆ.", te: "అర్హత గల రైతు కుటుంబాలకు ఏటా ₹6,000, మూడు విడతల్లో.", hi: "पात्र किसान परिवारों को सालाना ₹6,000, तीन किस्तों में।" },
+      documents: { en: "Aadhaar, land records, bank passbook", kn: "ಆಧಾರ್, ಭೂ ದಾಖಲೆಗಳು, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್", te: "ఆధార్, భూమి పత్రాలు, బ్యాంక్ పాస్‌బుక్", hi: "आधार, भूमि रिकॉर्ड, बैंक पासबुक" },
+      url: "https://pmkisan.gov.in"
+    },
+    {
+      occ: ["farmer"],
+      name: { en: "PM Fasal Bima Yojana", kn: "ಪಿಎಂ ಫಸಲ್ ಬೀಮಾ ಯೋಜನೆ", te: "పీఎం ఫసల్ బీమా", hi: "पीएम फसल बीमा" },
+      benefit: { en: "Insurance cover for crop loss due to natural calamities and unseasonal weather.", kn: "ಪ್ರಕೃತಿ ವಿಕೋಪಗಳಿಂದ ಉಂಟಾಗುವ ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ವಿಮಾ ರಕ್ಷಣೆ.", te: "ప్రకృతి వైపరీత్యాల వల్ల పంట నష్టానికి బీమా.", hi: "प्राकृतिक आपदाओं से फसल नुकसान पर बीमा सुरक्षा।" },
+      documents: { en: "Aadhaar, land records, sowing details", kn: "ಆಧಾರ್, ಭೂ ದಾಖಲೆಗಳು, ಬಿತ್ತನೆ ವಿವರಗಳು", te: "ఆధార్, భూమి పత్రాలు, విత్తన వివరాలు", hi: "आधार, भूमि रिकॉर्ड, बुवाई विवरण" },
+      url: "https://pmfby.gov.in"
+    },
+    {
+      inc: ["low"],
+      name: { en: "Ayushman Bharat (PM-JAY)", kn: "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ (ಪಿಎಂ-ಜೆಎವೈ)", te: "ఆయుష్మాన్ భారత్", hi: "आयुष्मान भारत" },
+      benefit: { en: "Health cover up to ₹5 lakh a year for eligible low-income families.", kn: "ಅರ್ಹ ಕಡಿಮೆ ಆದಾಯದ ಕುಟುಂಬಗಳಿಗೆ ವಾರ್ಷಿಕ ₹5 ಲಕ್ಷದವರೆಗೆ ಆರೋಗ್ಯ ರಕ್ಷಣೆ.", te: "అర్హత గల కుటుంబాలకు ఏటా ₹5 లక్షల వరకు ఆరోగ్య బీమా.", hi: "पात्र परिवारों को सालाना ₹5 लाख तक स्वास्थ्य बीमा।" },
+      documents: { en: "Aadhaar, ration card", kn: "ಆಧಾರ್, ಪಡಿತರ ಚೀಟಿ", te: "ఆధార్, రేషన్ కార్డు", hi: "आधार, राशन कार्ड" },
+      url: "https://pmjay.gov.in"
+    },
+    {
+      occ: ["woman"], inc: ["low"],
+      name: { en: "PM Ujjwala Yojana", kn: "ಪಿಎಂ ಉಜ್ವಲ ಯೋಜನೆ", te: "ఉజ్వల యోజన", hi: "उज्ज्वला योजना" },
+      benefit: { en: "Clean cooking LPG support for women from eligible low-income households.", kn: "ಅರ್ಹ ಕಡಿಮೆ ಆದಾಯದ ಮನೆಗಳ ಮಹಿಳೆಯರಿಗೆ ಎಲ್‌ಪಿಜಿ ಸೌಲಭ್ಯ.", te: "పేద కుటుంబాల మహిళలకు ఎల్‌పీజీ కనెక్షన్ సదుపాయం.", hi: "पात्र परिवारों की महिलाओं को एलपीजी कनेक्शन सहायता।" },
+      documents: { en: "Aadhaar, ration card, bank passbook", kn: "ಆಧಾರ್, ಪಡಿತರ ಚೀಟಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್", te: "ఆధార్, రేషన్ కార్డు, బ్యాంక్ పాస్‌బుక్", hi: "आधार, राशन कार्ड, बैंक पासबुक" },
+      url: "https://pmuy.gov.in"
+    },
+    {
+      occ: ["woman"],
+      name: { en: "Sukanya Samriddhi Yojana", kn: "ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ", te: "సుకన్య సమృద్ధి", hi: "सुकन्या समृद्धि" },
+      benefit: { en: "Long-term savings scheme for girl children with attractive interest.", kn: "ಹೆಣ್ಣು ಮಗುವಿನ ಭವಿಷ್ಯಕ್ಕಾಗಿ ಉತ್ತಮ ಬಡ್ಡಿಯ ಉಳಿತಾಯ ಯೋಜನೆ.", te: "ఆడపిల్ల పేరుతో అధిక వడ్డీతో పొదుపు పథకం.", hi: "बेटी के भविष्य के लिए बचत योजना।" },
+      documents: { en: "Girl birth certificate, parent ID", kn: "ಮಗುವಿನ ಜನನ ಪ್ರಮಾಣಪತ್ರ, ಪೋಷಕರ ಗುರುತಿನ ಚೀಟಿ", te: "పాప జనన ధృవీకరణ పత్రం, తల్లిదండ్రుల ఐడీ", hi: "बच्ची का जन्म प्रमाण पत्र, अभिभावक पहचान पत्र" },
+      url: "https://www.indiapost.gov.in"
+    },
+    {
+      occ: ["biz"],
+      name: { en: "Mudra Yojana", kn: "ಮುದ್ರಾ ಯೋಜನೆ", te: "ముద్ర యోజన", hi: "मुद्रा योजना" },
+      benefit: { en: "Collateral-free credit support for small businesses and rural micro-enterprises.", kn: "ಸಣ್ಣ ಉದ್ಯಮಗಳು ಮತ್ತು ಗ್ರಾಮೀಣ ಉದ್ಯಮಗಳಿಗೆ ಸಾಲ ಸೌಲಭ್ಯ.", te: "చిన్న వ్యాపారాలకు పూచీకత్తు లేని రుణాలు.", hi: "छोटे व्यवसायों के लिए ऋण सहायता।" },
+      documents: { en: "Aadhaar, PAN, business proof", kn: "ಆಧಾರ್, ಪ್ಯಾನ್, ಉದ್ಯಮ ದೃಢೀಕರಣ", te: "ఆధార్, పాన్, వ్యాపార ధృవీకరణ", hi: "आधार, पैन, व्यवसाय प्रमाण" },
+      url: "https://www.mudra.org.in"
+    },
+    {
+      occ: ["student"],
+      name: { en: "National Scholarship Portal", kn: "ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್", te: "నేషనల్ స్కాలర్‌షిప్", hi: "नेशनल स्कॉलरशिप" },
+      benefit: { en: "Scholarship assistance for eligible school and college students.", kn: "ಅರ್ಹ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ ಸೌಲಭ್ಯ.", te: "అర్హత గల విద్యార్థులకు ఉపకార వేతనాలు.", hi: "पात्र छात्रों के लिए छात्रवृत्ति सहायता।" },
+      documents: { en: "Aadhaar, marks memo, income certificate", kn: "ಆಧಾರ್, ಅಂಕಪಟ್ಟಿ, ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ", te: "ఆధార్, మార్కుల జాబితా, ఆదాయ ధృవీకరణ పత్రం", hi: "आधार, अंकपत्र, आय प्रमाण पत्र" },
+      url: "https://scholarships.gov.in"
+    },
+    {
+      inc: ["low"], age: ["senior"],
+      name: { en: "Old-age Pension (NSAP)", kn: "ವೃದ್ಧಾಪ್ಯ ವೇತನ (ಎನ್‌ಎಸ್‌ಎಪಿ)", te: "వృద్ధాప్య పింఛను", hi: "वृद्धावस्था पेंशन" },
+      benefit: { en: "Monthly pension assistance for senior citizens from low-income families.", kn: "ಕಡಿಮೆ ಆದಾಯದ ಕುಟುಂಬಗಳ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಮಾಸಿಕ ಪಿಂಚಣಿ.", te: "పేద వృద్ధులకు నెలవారీ పింఛను.", hi: "गरीब बुजुर्गों को मासिक पेंशन।" },
+      documents: { en: "Aadhaar, age proof, income proof", kn: "ಆಧಾರ್, ವಯಸ್ಸಿನ ಪುರಾವೆ, ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ", te: "ఆధార్, వయస్సు ధృవీకరణ, ఆదాయ ధృవీకరణ", hi: "आधार, आयु प्रमाण, आय प्रमाण" },
+      url: "https://nsap.nic.in"
+    }
+  ];
+
+  var C = {
+    spots: {
+      l: { en: "Spots or patches on leaves", kn: "ಎಲೆಗಳ ಮೇಲೆ ಕಲೆಗಳು", te: "ఆకులపై మచ్చలు", hi: "पत्तियों पर धब्बे" },
+      n: { en: "Leaf spot / fungal or care stress", kn: "ಎಲೆ ಕಲೆ / ಶಿಲೀಂಧ್ರ ಅಥವಾ ಆರೈಕೆ ಒತ್ತಡ", te: "ఆకు మచ్చ / శిలీంధ్ర లేదా సంరక్షణ సమస్య", hi: "पत्ती धब्बा / फफूंद या देखभाल तनाव" },
+      sv: "medium",
+      t: {
+        en: ["Remove heavily spotted leaves cleanly and dispose away from healthy plants.", "Water at the base rather than wetting foliage late in the day."],
+        kn: ["ಹೆಚ್ಚು ಕಲೆಗಳಿರುವ ಎಲೆಗಳನ್ನು ತೆಗೆದು ಆರೋಗ್ಯವಂತ ಗಿಡಗಳಿಂದ ದೂರ ವಿಲೇವಾರಿ ಮಾಡಿ.", "ಸಂಜೆ ವೇಳೆ ಎಲೆ ನೆನೆಯುವಂತೆ ಮಾಡದೆ ಗಿಡದ ಬುಡಕ್ಕೆ ನೀರು ನೀಡಿ."],
+        te: ["తీవ్రంగా మచ్చలున్న ఆకులను తొలగించి ఇతర మొక్కలకు దూరంగా వేయండి.", "ఆకులపై నీరు పడకుండా మొదలు వద్ద నీరు ఇవ్వండి."],
+        hi: ["अधिक धब्बे वाली पत्तियों को हटाकर स्वस्थ पौधों से दूर रखें।", "पत्तियों को भिगोने के बजाय जड़ के पास पानी दें।"]
+      },
+      o: {
+        en: ["Spray diluted neem oil solution in the cool morning or evening.", "Improve airflow and spacing around pots or rows."],
+        kn: ["ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಬೇವಿನ ಎಣ್ಣೆ ದ್ರಾವಣ ಸಿಂಪಡಿಸಿ.", "ಕುಂಡ ಅಥವಾ ಸಾಲಿನ ಗಿಡಗಳ ನಡುವೆ ಗಾಳಿಯಾಡಲು ಅವಕಾಶ ನೀಡಿ."],
+        te: ["ఉదయం లేదా సాయంత్రం వేప నూనె ద్రావణం పిచికారీ చేయండి.", "మొక్కల మధ్య గాలి ప్రసరణ ఉండేలా చూడండి."],
+        hi: ["सुबह या शाम नीम तेल का घोल छिड़कें।", "पौधों के बीच हवा आने-जाने की जगह रखें।"]
+      },
+      orgProducts: [
+        { label: "Cold-Pressed Neem Oil (1500 ppm) for Plants", query: "Cold pressed neem oil 1500 ppm agriculture spray" },
+        { label: "Pseudomonas fluorescens Bio-Fungicide", query: "Pseudomonas fluorescens bio fungicide agriculture" }
+      ],
+      c: { en: ["Mancozeb", "Copper oxychloride"], kn: ["ಮ್ಯಾಂಕೋಜೆಬ್ (Mancozeb)", "ಕಾಪರ್ ಆಕ್ಸಿಕ್ಲೋರೈಡ್ (Copper oxychloride)"], te: ["Mancozeb", "Copper oxychloride"], hi: ["Mancozeb", "Copper oxychloride"] }
+    },
+    yellow: {
+      l: { en: "Yellowing leaves", kn: "ಎಲೆಗಳು ಹಳದಿಯಾಗುವುದು", te: "ఆకులు పసుపు రంగులోకి మారడం", hi: "पत्तियों का पीला पड़ना" },
+      n: { en: "Watering, drainage, light, or nutrient balance", kn: "ನೀರು, ಬಸಿದು ಹೋಗುವಿಕೆ, ಬೆಳಕು ಅಥವಾ ಪೋಷಕಾಂಶ ಕೊರತೆ", te: "నీరు, డ్రైనేజీ, వెలుతురు లేదా పోషకాల సమస్య", hi: "पानी, जल निकासी, रोशनी या पोषक संतुलन" },
+      sv: "low",
+      t: {
+        en: ["Check soil moisture and pot/field drainage before watering again.", "Ensure appropriate sunlight or bright indirect light for the plant type."],
+        kn: ["ಮತ್ತೆ ನೀರು ಹಾಕುವ ಮೊದಲು ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಕುಂಡ/ಹೊಲದ ನೀರು ಬಸಿಯುವಿಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.", "ಗಿಡದ ಪ್ರಕಾರಕ್ಕೆ ತಕ್ಕ ಸೂರ್ಯನ ಬೆಳಕು ನೀಡಿ."],
+        te: ["మళ్లీ నీరు పోసే ముందు మట్టి తేమ, డ్రైనేజీ రంధ్రాలను తనిఖీ చేయండి.", "మొక్క రకానికి తగిన ఎండ లేదా వెలుతురు అందేలా చూడండి."],
+        hi: ["दोबारा पानी देने से पहले मिट्टी की नमी और जल निकासी जांचें।", "पौधे के अनुसार उचित धूप या रोशनी दें।"]
+      },
+      o: {
+        en: ["Add well-rotted compost or organic vermicompost/leaf mold.", "Top-dress with mulch while keeping stems slightly clear."],
+        kn: ["ಚೆನ್ನಾಗಿ ಕೊಳೆತ ಕಾಂಪೋಸ್ಟ್ ಅಥವಾ ಎರೆಹುಳು ಗೊಬ್ಬರ ಸೇರಿಸಿ.", "ಕಾಂಡಕ್ಕೆ ನೇರವಾಗಿ ತಾಗದಂತೆ ಸಾವಯವ ಮಲ್ಚ್ ಹಾಕಿ."],
+        te: ["బాగా చిలికిన కంపోస్ట్ లేదా వర్మీకంపోస్ట్ కలపండి.", "కాండం మొదలుకు తగలకుండా మల్చింగ్ చేయండి."],
+        hi: ["अच्छी तरह सड़ी कम्पोस्ट या वर्मीकम्पोस्ट डालें।", "तने से सटाए बिना जैविक मल्च डालें।"]
+      },
+      orgProducts: [
+        { label: "Organic Vermicompost Fertilizer for Plants", query: "Organic vermicompost fertilizer for plants" },
+        { label: "Seaweed Extract Liquid Bio-Fertilizer", query: "Seaweed extract liquid fertilizer for plants" }
+      ],
+      c: { en: [], kn: [], te: [], hi: [] }
+    },
+    holes: {
+      l: { en: "Holes or chewed edges", kn: "ರಂಧ್ರಗಳು ಅಥವಾ ಕಚ್ಚಿದ ಅಂಚುಗಳು", te: "రంధ్రాలు లేదా కొరికిన అంచులు", hi: "छेद या कटे किनारे" },
+      n: { en: "Caterpillars, beetles, snails, or garden pests", kn: "ಕಂಬಳಿ ಹುಳುಗಳು, ಜೀರುಂಡೆಗಳು ಅಥವಾ ಕೀಟಗಳು", te: "పురుగులు, నత్తలు లేదా కీటకాలు", hi: "सुंडियां, भृंग, घोंघे या कीट" },
+      sv: "medium",
+      t: {
+        en: ["Inspect leaves and undersides early morning or dusk and remove pests manually.", "Check pot saucers and damp corners for slugs or snails."],
+        kn: ["ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಎಲೆಗಳ ಹಿಂಭಾಗವನ್ನು ನೋಡಿ ಕೀಟಗಳನ್ನು ತೆಗೆಯಿರಿ.", "ಕುಂಡದ ತಳಭಾಗ ಮತ್ತು ತೇವವಾದ ಮೂಲೆಗಳಲ್ಲಿ ಹುಳುಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ."],
+        te: ["ఉదయం లేదా సాయంత్రం ఆకుల కింద చూసి పురుగులను తొలగించండి.", "కుండీల కింద తేమ ప్రాంతాల్లో పురుగులు ఉన్నాయా చూడండి."],
+        hi: ["सुबह या शाम पत्तियों के नीचे देखकर कीट हटाएं।", "गमलों के नीचे और नमी वाली जगह जांचें।"]
+      },
+      o: {
+        en: ["Spray neem seed kernel extract (NSKE) or mild neem soap spray.", "Use physical barriers or traps where appropriate."],
+        kn: ["ಬೇವಿನ ಬೀಜದ ಕಷಾಯ (NSKE) ಸಿಂಪಡಿಸಿ.", "ಅಗತ್ಯವಿರುವಲ್ಲಿ ಬಲೆಗಳನ್ನು ಬಳಸಿ."],
+        te: ["వేప గింజల కషాయం (NSKE) పిచికారీ చేయండి.", "అవసరమైతే ట్రాప్‌లు వాడండి."],
+        hi: ["नीम बीज अर्क (NSKE) छिड़कें।", "जरूरत के अनुसार ट्रैप या सुरक्षा उपाय करें।"]
+      },
+      orgProducts: [
+        { label: "Beauveria bassiana Bio-Insecticide", query: "Beauveria bassiana bio insecticide agriculture" },
+        { label: "Yellow Sticky Pest Traps for Plants", query: "Yellow sticky traps for plant insects" }
+      ],
+      c: { en: ["Emamectin benzoate"], kn: ["ಎಮಾಮೆಕ್ಟಿನ್ ಬೆಂಜೋಯೇಟ್ (Emamectin benzoate)"], te: ["Emamectin benzoate"], hi: ["Emamectin benzoate"] }
+    },
+    white: {
+      l: { en: "White powder or mealy coating", kn: "ಬಿಳಿ ಪುಡಿ ಅಥವಾ ಹಿಟ್ಟಿನಂತಹ ಪದರ", te: "తెల్లని పొడి లేదా పిండి లాంటి పొర", hi: "सफेद पाउडर या परत" },
+      n: { en: "Powdery mildew or sap-sucking pests", kn: "ಬೂದಿ ರೋಗ ಅಥವಾ ರಸ ಹೀರುವ ಕೀಟಗಳು", te: "బూడిద తెగులు లేదా రసం పీల్చే పురుగులు", hi: "चूर्णिल फफूंद या रस चूसने वाले कीट" },
+      sv: "medium",
+      t: {
+        en: ["Trim heavily coated shoots and avoid overcrowding plants.", "Wipe or rinse affected spots gently when safe for the plant."],
+        kn: ["ಹೆಚ್ಚು ಬಿಳಿ ಪದರ ಇರುವ ಚಿಗುರುಗಳನ್ನು ಕತ್ತರಿಸಿ.", "ಸೋಂಕಿತ ಭಾಗವನ್ನು ಮೃದುವಾಗಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ."],
+        te: ["ఎక్కువగా తెల్లని పొర ఉన్న భాగాలను కత్తిరించండి.", "ఆ భాగాన్ని సున్నితంగా తుడవండి."],
+        hi: ["अधिक प्रभावित हिस्सों को छांटें।", "प्रभावित हिस्से को हल्के से साफ करें।"]
+      },
+      o: {
+        en: ["Spray diluted sour buttermilk or neem oil solution.", "Avoid excessive nitrogenous fertilizer."],
+        kn: ["ಹುಳಿ ಮಜ್ಜಿಗೆ ಅಥವಾ ಬೇವಿನ ಎಣ್ಣೆ ದ್ರಾವಣ ಸಿಂಪಡಿಸಿ.", "ಸಾರಜನಕ ಗೊಬ್ಬರವನ್ನು ಅತಿಯಾಗಿ ಹಾಕಬೇಡಿ."],
+        te: ["పుల్లటి మజ్జిగ లేదా వేప నూనె ద్రావణం పిచికారీ చేయండి.", "నత్రజని ఎరువు ఎక్కువగా వేయవద్దు."],
+        hi: ["खट्टी छाछ या नीम तेल का घोल छिड़कें।", "नाइट्रोजन खाद अधिक न दें।"]
+      },
+      orgProducts: [
+        { label: "Verticillium lecanii Bio-Pesticide (for Mealybugs)", query: "Verticillium lecanii bio pesticide agriculture" },
+        { label: "Organic Neem Oil Spray", query: "Organic neem oil spray for mealybugs and powdery mildew" }
+      ],
+      c: { en: ["Wettable sulphur"], kn: ["ವೆಟೆಬಲ್ ಸಲ್ಫರ್ (Wettable sulphur)"], te: ["Wettable sulphur"], hi: ["Wettable sulphur"] }
+    },
+    wilt: {
+      l: { en: "Wilting, drooping, or root stress", kn: "ಗಿಡ ಬಾಡುವುದು ಅಥವಾ ಬೇರು ಸಮಸ್ಯೆ", te: "మొక్క వాడిపోవడం లేదా వేరు సమస్య", hi: "मुरझाना या जड़ की समस्या" },
+      n: { en: "Root rot, wilt, or dehydration/heat stress", kn: "ಬೇರು ಕೊಳೆತ, ಸೊರಗು ಅಥವಾ ನೀರು/ಶಾಖದ ಒತ್ತಡ", te: "వేరు కుళ్ళు, వడలు తెగులు లేదా నీరు/ఎండ సమస్య", hi: "जड़ सड़न, उकठा या पानी/गर्मी का तनाव" },
+      sv: "high",
+      t: {
+        en: ["Check whether soil is waterlogged or bone-dry and adjust watering immediately.", "Isolate severely wilted plants so problems do not spread."],
+        kn: ["ಮಣ್ಣಿನ ತೇವಾಂಶ ನೋಡಿ ತಕ್ಷಣ ನೀರು ಹಾಯಿಸುವುದನ್ನು ಸರಿಪಡಿಸಿ.", "ತೀವ್ರವಾಗಿ ಬಾಡಿದ ಗಿಡವನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ."],
+        te: ["మట్టి ఎక్కువ తడిగా ఉందా లేదా పొడిగా ఉందా చూసి వెంటనే నీటిని సరిచేయండి.", "తీవ్రంగా వాడిన మొక్కను మిగతా వాటికి దూరంగా ఉంచండి."],
+        hi: ["मिट्टी में अधिक नमी है या सूखी है, जांचकर तुरंत पानी संतुलित करें।", "अधिक मुरझाए पौधे को बाकी पौधों से अलग रखें।"]
+      },
+      o: {
+        en: ["Use Trichoderma bio-inoculant with compost and ensure free drainage.", "Provide temporary shade during peak afternoon heat."],
+        kn: ["ಕಾಂಪೋಸ್ಟ್ ಜೊತೆ ಟ್ರೈಕೋಡರ್ಮಾ ಬಳಸಿ.", "ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲಿನಲ್ಲಿ ನೆರಳು ನೀಡಿ."],
+        te: ["కంపోస్ట్‌తో ట్రైకోడెర్మా వాడండి, నీరు నిలవకుండా డ్రైనేజీ చూడండి.", "మధ్యాహ్నం ఎండలో తాత్కాలిక నీడ ఇవ్వండి."],
+        hi: ["कम्पोस्ट के साथ ट्राइकोडर्मा मिलाएं और जल निकासी सुधारें।", "दोपहर की तेज धूप में अस्थायी छाया दें।"]
+      },
+      orgProducts: [
+        { label: "Trichoderma viride Bio-Fungicide for Root Rot", query: "Trichoderma viride bio fungicide agriculture" },
+        { label: "Humic Acid & Fulvic Acid Root Booster", query: "Humic acid root booster fertilizer for plants" }
+      ],
+      c: { en: ["Copper oxychloride"], kn: ["ಕಾಪರ್ ಆಕ್ಸಿಕ್ಲೋರೈಡ್ (Copper oxychloride)"], te: ["Copper oxychloride"], hi: ["Copper oxychloride"] }
+    }
+  };
+
+  var LC = { en: "en-IN", kn: "kn-IN", te: "te-IN", hi: "hi-IN" };
+  OTHER_INDIAN_LANGUAGES.forEach(function (item) { LC[item.code] = item.bcp || (item.code + "-IN"); });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildAmazonFlipkartLinks(cleanSearchQuery) {
+    var q = encodeURIComponent((cleanSearchQuery || "organic neem oil agriculture").trim());
+    return (
+      '<div class="online-links">' +
+      '<span class="docs" style="font-weight:600;">' + escapeHtml(tr(T.buyOnline)) + ':</span>' +
+      '<a class="store-chip amz" target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/s?k=' + q + '">🛒 Amazon</a>' +
+      '<a class="store-chip flp" target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/search?q=' + q + '">🛍️ Flipkart</a>' +
+      '</div>'
+    );
+  }
+
+  function getCleanChemicalSearchQuery(chemName) {
+    var raw = String(chemName || "");
+    var parenMatch = raw.match(/\(([A-Za-z0-9\s\-]+)\)/);
+    var base = parenMatch ? parenMatch[1].trim() : raw.replace(/[^\x20-\x7E]/g, "").trim();
+    if (!base) base = "Mancozeb";
+    var lower = base.toLowerCase();
+    if (lower.indexOf("mancozeb") > -1) return "Mancozeb 75 WP fungicide agriculture";
+    if (lower.indexOf("copper") > -1) return "Copper oxychloride 50 WP fungicide agriculture";
+    if (lower.indexOf("emamectin") > -1) return "Emamectin benzoate 5 SG insecticide agriculture";
+    if (lower.indexOf("sulphur") > -1 || lower.indexOf("sulfur") > -1) return "Wettable sulphur 80 WP fungicide agriculture";
+    return base + " agriculture pesticide";
+  }
+
+  function stopOverlappingPlayback(exceptAudioEl) {
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    var players = document.querySelectorAll("audio");
+    for (var i = 0; i < players.length; i++) {
+      if (players[i] !== exceptAudioEl) {
+        try { players[i].pause(); } catch (e) {}
+      }
+    }
+  }
+
+  function setCleanStatus(txt) {
+    var activeMain = $("vf").classList.contains("hide") ? $("note") : $("fnote");
+    if (activeMain) activeMain.textContent = txt;
+  }
+
+  function getCropDisplayLabel(cropVal) {
+    var item = getAllCrops().find(function (c) { return c.v === cropVal; });
+    return item ? (tr(item.l) || item.v) : (cropVal || "Paddy (Rice)");
+  }
+
+  function updateAutoCropBadge(cropVal, fromUserInput) {
+    var badge = $("autoCropBadge");
+    if (!badge) return;
+    var activeVal = cropVal || $("crop").value || "Paddy";
+    var prefix = fromUserInput ? tr(T.autoCropSelected) : tr(T.cropL);
+    badge.textContent = "🌱 " + prefix + ": " + getCropDisplayLabel(activeVal);
+    badge.classList.remove("hide");
+  }
+
+  function updateSpokenDisplay(boxId, text) {
+    var box = $(boxId);
+    if (!box) return;
+    var clean = (text || "").trim();
+    if (!clean) {
+      box.textContent = "";
+      box.classList.add("hide");
+      return;
+    }
+    box.innerHTML = "🎤 <strong>" + escapeHtml(tr(T.spokenLbl)) + ":</strong> “" + escapeHtml(clean) + "”";
+    box.classList.remove("hide");
+  }
+
+  function speak(text) {
+    stopOverlappingPlayback(null);
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") return;
+    var cleanText = String(text || "").replace(/\s+/g, " ").trim();
+    if (!cleanText) return;
+    var targetLang = LC[L] || "en-IN";
+    var targetLower = targetLang.replace(/_/g, "-").toLowerCase();
+    var prefix = targetLower.split("-")[0];
+
+    function speakWithAvailableVoice() {
+      try {
+        var voices = speechSynthesis.getVoices() || [];
+        var chosenVoice = null;
+        for (var i = 0; i < voices.length; i++) {
+          var vLang = (voices[i].lang || "").replace(/_/g, "-").toLowerCase();
+          if (vLang === targetLower) { chosenVoice = voices[i]; break; }
+        }
+        if (!chosenVoice) {
+          for (var j = 0; j < voices.length; j++) {
+            var sLang = (voices[j].lang || "").replace(/_/g, "-").toLowerCase();
+            if (sLang === prefix || sLang.indexOf(prefix + "-") === 0) { chosenVoice = voices[j]; break; }
+          }
+        }
+        var utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = targetLang;
+        utter.rate = 0.92;
+        utter.pitch = 1.0;
+        if (chosenVoice) utter.voice = chosenVoice;
+        speechSynthesis.speak(utter);
+      } catch (err) {}
+    }
+
+    var currentVoices = speechSynthesis.getVoices() || [];
+    if (currentVoices.length) {
+      speakWithAvailableVoice();
+    } else {
+      var started = false;
+      var fallbackTimer = setTimeout(function () {
+        if (started) return;
+        started = true;
+        speakWithAvailableVoice();
+      }, 600);
+      speechSynthesis.onvoiceschanged = function () {
+        if (started) return;
+        started = true;
+        clearTimeout(fallbackTimer);
+        speakWithAvailableVoice();
+      };
+    }
+  }
+
+  function stopSpeaking() { stopOverlappingPlayback(null); }
+
+  function getAudioConstraints() {
+    return noDisturbance
+      ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      : { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+  }
+
+  function syncDisturbanceButtons() {
+    var btn = $("schemeQuietBtn");
+    if (btn) btn.setAttribute("aria-pressed", noDisturbance ? "true" : "false");
+    if ($("schemeQuietTxt")) $("schemeQuietTxt").textContent = tr(T.noDisturbance);
+  }
+
+  function parseAmountInRupees(rawText) {
+    var v = (rawText || "").toLowerCase().replace(/,/g, " ").trim();
+    if (!v) return NaN;
+    var hasCrore = /crore|ಕೋಟಿ|కోటి|కోట్లు|करोड़/i.test(v);
+    var hasLakh = /lakh|lac|ಲಕ್ಷ|లక్ష|लाख/i.test(v);
+    var hasThousand = /thousand|k\b|ಸಾವಿರ|వేల|వేలు|हजार|हज़ार/i.test(v);
+    var numMatch = v.match(/(\d+(?:\.\d+)?)/);
+    var baseNum = numMatch ? parseFloat(numMatch[1]) : NaN;
+    if (isNaN(baseNum)) return NaN;
+    if (hasCrore) return baseNum * 10000000;
+    if (hasLakh) return baseNum * 100000;
+    if (hasThousand) return baseNum * 1000;
+    return baseNum;
+  }
+
+  function inferProfileFromText(rawText) {
+    var v = (rawText || "").toLowerCase().trim();
+    var out = {};
+    if (/\b(student|college|school|scholar)\b|ವಿದ್ಯಾರ್ಥಿ|విద్యార్థి|छात्र/i.test(v)) out.occ = "student";
+    else if (/\b(farmer|kisan|rythu|crop|paddy|cotton)\b|ರೈತ|రైతు|వ్యవసాయ|किसान|खेती/i.test(v)) out.occ = "farmer";
+    else if (/\b(woman|women|girl|mother|family)\b|ಮಹಿಳೆ|మహిళ|महिला/i.test(v)) out.occ = "woman";
+    else if (/\b(business|shop|trade|loan|mudra)\b|ವ್ಯಾಪಾರ|వ్యాపార|व्यवसाय/i.test(v)) out.occ = "biz";
+    else if (/\b(other)\b|ಇತರೆ|ఇతర|अन्य/i.test(v)) out.occ = "other";
+
+    var amount = parseAmountInRupees(v);
+    if (!isNaN(amount)) out.inc = amount < 300000 ? "low" : "high";
+    else if (/below|less|poor|ಕಡಿಮೆ|తక్కువ|कम/i.test(v)) out.inc = "low";
+    else if (/above|more|ಹೆಚ್ಚು|ఎక్కువ|अधिक/i.test(v)) out.inc = "high";
+
+    var ageMatch = v.match(/\b(\d{1,3})\s*(year|years|yr|yrs|old|ವರ್ಷ|ఏళ్ల|సाल|वर्ष)\b/i);
+    if (ageMatch) {
+      var parsedAge = parseInt(ageMatch[1], 10);
+      if (!isNaN(parsedAge) && parsedAge > 0 && parsedAge < 120) {
+        out.age = parsedAge < 18 ? "u18" : (parsedAge < 60 ? "adult" : "senior");
+      }
+    } else if (/senior|old|elder|pension|ಹಿರಿಯ|వృద్ధ|बुजुर्ग/i.test(v)) out.age = "senior";
+    return out;
+  }
+
+  function advanceStepFromAnswers() {
+    var nextStep = 0;
+    while (nextStep < Q.length && ans[Q[nextStep].k]) nextStep++;
+    step = nextStep;
+  }
+
+  function buildSchemeRecommendations(options) {
+    var opts = options || {};
+    var inferred = opts.freeText ? inferProfileFromText(opts.freeText) : {};
+    var occ = opts.occ || inferred.occ || ans.occ;
+    var inc = opts.inc || inferred.inc || ans.inc;
+    var age = opts.age || inferred.age || ans.age;
+    var matches = SCHEME_CATALOG.filter(function (item) {
+      return (!item.occ || !occ || item.occ.indexOf(occ) > -1) &&
+             (!item.inc || !inc || item.inc.indexOf(inc) > -1) &&
+             (!item.age || !age || item.age.indexOf(age) > -1);
+    });
+    if (!matches.length) matches = SCHEME_CATALOG.slice(0, 3);
+    return matches.map(function (sc) {
+      return { name: tr(sc.name), benefit: tr(sc.benefit), documents: tr(sc.documents), url: sc.url };
+    });
+  }
+
+  function buildPlantDiagnosis(opts) {
+    var cropVal = opts.cropVal || $("crop").value || "Paddy";
+    var cropLabel = getCropDisplayLabel(cropVal);
+    var symKeys = opts.symKeys && opts.symKeys.length ? opts.symKeys.slice() : ["spots"];
+    var rank = { low: 1, medium: 2, high: 3 };
+    var overallSev = "medium";
+    var allToday = [], allOrganic = [], allOrganicProducts = [], seenOrg = {}, allChem = [], issues = [];
+
+    symKeys.forEach(function (k) {
+      var info = C[k] || C.spots;
+      if (rank[info.sv] > rank[overallSev]) overallSev = info.sv;
+      (info.t[L] || info.t.en || []).forEach(function (x) {
+        var line = cropLabel + ": " + x;
+        if (allToday.indexOf(line) === -1) allToday.push(line);
+      });
+      (info.o[L] || info.o.en || []).forEach(function (x) {
+        var line = cropLabel + ": " + x;
+        if (allOrganic.indexOf(line) === -1) allOrganic.push(line);
+      });
+      (info.orgProducts || []).forEach(function (p) {
+        if (!seenOrg[p.query]) { seenOrg[p.query] = true; allOrganicProducts.push(p); }
+      });
+      (info.c[L] || info.c.en || []).forEach(function (x) {
+        if (allChem.indexOf(x) === -1) allChem.push(x);
+      });
+      issues.push({
+        title: cropLabel + " — " + tr(info.n),
+        symptomDetail: cropLabel + " • " + tr(info.l),
+        severity: info.sv
+      });
+    });
+
+    return {
+      cropVal: cropVal,
+      cropLabel: cropLabel,
+      sourceText: opts.sourceText || "",
+      overallSeverity: overallSev,
+      summaryNote: (opts.hasPhoto && !opts.hasExplicitSyms) ? tr(T.photoOnlyNote) : "",
+      selectedSymptomLabels: symKeys.map(function (k) { return C[k] ? tr(C[k].l) : k; }),
+      issues: issues,
+      todayActions: allToday,
+      organicOptions: allOrganic,
+      organicProducts: allOrganicProducts,
+      chemicalOptions: allChem
+    };
+  }
+
+  function addBubble(text, isUser) {
+    var d = document.createElement("div");
+    d.className = "bubble" + (isUser ? " me" : "");
+    d.textContent = text;
+    $("chat").appendChild(d);
+    return d;
+  }
+
+  function goBackToStep(idx) {
+    step = idx;
+    aiSchemesResult = null;
+    schemeSourceResults = null;
+    for (var j = idx; j < Q.length; j++) delete ans[Q[j].k];
+    renderSchemesChat();
+  }
+
+  function startSpeechRecognition(onTextCallback, micBtn, spokenBoxId) {
+    stopOverlappingPlayback(null);
+    if (!SR) return;
+    try {
+      var rec = new SR();
+      rec.lang = LC[L] || "en-IN";
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      if (micBtn) micBtn.classList.add("on");
+      rec.onresult = function (e) {
+        var transcript = "";
+        for (var i = 0; i < e.results.length; i++) {
+          if (e.results[i][0] && e.results[i][0].transcript) {
+            transcript += (transcript ? " " : "") + e.results[i][0].transcript.trim();
+          }
+        }
+        if (transcript && spokenBoxId) updateSpokenDisplay(spokenBoxId, transcript);
+        var lastResult = e.results[e.results.length - 1];
+        if (lastResult && lastResult.isFinal && transcript) onTextCallback(transcript);
+      };
+      rec.onend = function () { if (micBtn) micBtn.classList.remove("on"); };
+      rec.onerror = function () { if (micBtn) micBtn.classList.remove("on"); };
+      rec.start();
+    } catch (err) {
+      if (micBtn) micBtn.classList.remove("on");
+    }
+  }
+
+  function processSchemesWithAi(options) {
+    var opts = options || {};
+    var combinedText = (opts.freeText || schemeAudioTranscript || "").trim();
+    if (combinedText) {
+      lastSpokenSchemeText = combinedText;
+      updateSpokenDisplay("schemeSpokenBox", combinedText);
+    }
+    var inferred = combinedText ? inferProfileFromText(combinedText) : {};
+    if (inferred.occ) ans.occ = inferred.occ;
+    if (inferred.inc) ans.inc = inferred.inc;
+    if (inferred.age) ans.age = inferred.age;
+    if (!ans.occ && !ans.inc && !ans.age) { ans.occ = "other"; ans.inc = "low"; ans.age = "adult"; }
+
+    advanceStepFromAnswers();
+    renderSchemesChat();
+    var recs = buildSchemeRecommendations({ freeText: combinedText });
+    setSchemeResults(recs);
+
+    // R5: Automatically read aloud key schemes result in the selected language
+    if (autoReadAloud && recs.length) {
+      var top = recs[0];
+      speak(tr(T.resh) + ". " + top.name + ". " + top.benefit);
+    }
+  }
+
+  function buildQuestionInput(q) {
+    var wrap = document.createElement("div");
+    wrap.className = "qin";
+    wrap.innerHTML = '<input type="text" autocomplete="off" aria-label="Answer input"><button type="button" class="mic" aria-label="Speak">🎤</button><button type="button" class="go"></button>';
+    var inp = wrap.querySelector("input");
+    var goBtn = wrap.querySelector(".go");
+    var micBtn = wrap.querySelector(".mic");
+    inp.placeholder = tr(T.typeAns);
+    goBtn.textContent = tr(T.go);
+    function submitAns(val) {
+      var clean = (val || "").trim();
+      if (!clean) return;
+      addBubble(clean, true);
+      updateSpokenDisplay("schemeSpokenBox", clean);
+      var inf = inferProfileFromText(clean);
+      if (inf.occ) ans.occ = inf.occ;
+      if (inf.inc) ans.inc = inf.inc;
+      if (inf.age) ans.age = inf.age;
+      if (!ans[q.k]) ans[q.k] = q.o[0][0];
+      advanceStepFromAnswers();
+      renderSchemesChat();
+      processSchemesWithAi({ freeText: clean });
+    }
+    goBtn.onclick = function () { submitAns(inp.value); };
+    inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); submitAns(inp.value); } };
+    micBtn.onclick = function () {
+      startSpeechRecognition(function (spoken) { inp.value = spoken; submitAns(spoken); }, micBtn, "schemeSpokenBox");
+    };
+    $("opts").appendChild(wrap);
+  }
+
+  function renderSchemesChat() {
+    $("chat").innerHTML = "";
+    $("opts").innerHTML = "";
+    for (var i = 0; i < Q.length; i++) {
+      if (i < step) {
+        var qItem = Q[i];
+        addBubble(tr(qItem.q), false);
+        var chosenOpt = qItem.o.find(function (o) { return o[0] === ans[qItem.k]; });
+        var userBub = addBubble(chosenOpt ? tr(chosenOpt[1]) : (ans[qItem.k] || ""), true);
+        var chgBtn = document.createElement("button");
+        chgBtn.type = "button";
+        chgBtn.className = "mini chg";
+        chgBtn.textContent = "✎ " + tr(T.chg);
+        (function (idx) { chgBtn.onclick = function () { goBackToStep(idx); }; })(i);
+        userBub.appendChild(chgBtn);
+      }
+    }
+    if (step < Q.length) {
+      var curQ = Q[step];
+      var qBub = addBubble(tr(curQ.q), false);
+      var qAudioRow = document.createElement("div");
+      qAudioRow.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;";
+      var spBtn = document.createElement("button");
+      spBtn.type = "button"; spBtn.className = "mini"; spBtn.textContent = "🔊 " + tr(T.listen);
+      spBtn.onclick = function () { speak(tr(curQ.q) + ". " + curQ.o.map(function (o) { return tr(o[1]); }).join(", ")); };
+      var stBtn = document.createElement("button");
+      stBtn.type = "button"; stBtn.className = "mini stop-mini"; stBtn.textContent = "⏹ " + tr(T.stop);
+      stBtn.onclick = stopSpeaking;
+      qAudioRow.appendChild(spBtn); qAudioRow.appendChild(stBtn); qBub.appendChild(qAudioRow);
+      curQ.o.forEach(function (opt) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = tr(opt[1]);
+        b.onclick = function () {
+          ans[curQ.k] = opt[0];
+          advanceStepFromAnswers();
+          renderSchemesChat();
+          if (step === Q.length) processSchemesWithAi({});
+        };
+        $("opts").appendChild(b);
+      });
+      buildQuestionInput(curQ);
+    }
+    renderSchemeCards();
+  }
+
+  function setSchemeResults(results) {
+    aiSchemesResult = Array.isArray(results) ? results : [];
+    schemeSourceResults = JSON.parse(JSON.stringify(aiSchemesResult));
+    schemeSourceLanguage = L;
+    renderSchemeCards();
+  }
+
+  function translateDisplayedSchemes() {
+    if (!schemeSourceResults || !schemeSourceResults.length) return;
+    var mapped = schemeSourceResults.map(function (s) {
+      var orig = SCHEME_CATALOG.find(function (item) { return item.url === s.url; });
+      return orig ? { name: tr(orig.name), benefit: tr(orig.benefit), documents: tr(orig.documents), url: s.url } : s;
+    });
+    aiSchemesResult = mapped;
+    renderSchemeCards();
+  }
+
+  function renderSchemeCards() {
+    var container = $("cards");
+    container.innerHTML = "";
+    $("again").style.display = (step > 0 || (aiSchemesResult && aiSchemesResult.length > 0)) ? "block" : "none";
+    if (!aiSchemesResult) {
+      var emp = document.createElement("div"); emp.className = "empty"; emp.textContent = tr(T.empty);
+      container.appendChild(emp); return;
+    }
+    if (!aiSchemesResult.length) {
+      var noRes = document.createElement("div"); noRes.className = "empty"; noRes.textContent = tr(T.none);
+      container.appendChild(noRes); return;
+    }
+    aiSchemesResult.forEach(function (sc) {
+      var card = document.createElement("div");
+      card.className = "sc";
+      card.innerHTML = '<h3></h3><p></p><div class="docs"></div><div class="row"><button type="button" class="listen"></button><button type="button" class="stop-speak"></button><a class="apply" target="_blank" rel="noopener noreferrer"></a></div>';
+      card.querySelector("h3").textContent = sc.name || "";
+      card.querySelector("p").textContent = sc.benefit || "";
+      card.querySelector(".docs").textContent = tr(T.docs) + ": " + (sc.documents || "");
+      var lb = card.querySelector(".listen"); lb.textContent = "🔊 " + tr(T.listen);
+      lb.onclick = function () { speak(tr(T.resh) + ". " + (sc.name || "") + ". " + (sc.benefit || "")); };
+      var sb = card.querySelector(".stop-speak"); sb.textContent = "⏹ " + tr(T.stop); sb.onclick = stopSpeaking;
+      var al = card.querySelector(".apply"); al.textContent = tr(T.apply); al.href = sc.url || "https://www.myscheme.gov.in";
+      container.appendChild(card);
+    });
+  }
+
+  function renderSymptomChips() {
+    var chipsWrap = $("chips");
+    chipsWrap.innerHTML = "";
+    Object.keys(C).forEach(function (key) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = tr(C[key].l);
+      btn.setAttribute("aria-pressed", selectedSyms.indexOf(key) > -1 ? "true" : "false");
+      btn.onclick = function () {
+        var idx = selectedSyms.indexOf(key);
+        if (idx > -1) selectedSyms.splice(idx, 1); else selectedSyms.push(key);
+        renderSymptomChips();
+      };
+      chipsWrap.appendChild(btn);
+    });
+  }
+
+  function matchPlantOrCropKey(text) {
+    var v = (text || "").toLowerCase().trim();
+    if (!v) return "";
+    if (/paddy|rice|భತ್ತ|వరి|धान/i.test(v)) return "Paddy";
+    if (/cotton|ಹತ್ತಿ|పత్తి|कपास/i.test(v)) return "Cotton";
+    if (/chilli|chili|మిర్చి|मिर्च/i.test(v)) return "Chilli";
+    if (/tomato|టమాటా|टमाटर/i.test(v)) return "Tomato";
+    if (/banana|అరటి|केला/i.test(v)) return "Banana";
+    if (/brinjal|వంకాయ|बैंगन/i.test(v)) return "Brinjal";
+    if (/mango|మామిడి|आम/i.test(v)) return "Mango";
+    if (/rose|గులాబీ|गुलाब/i.test(v)) return "Rose";
+    return "";
+  }
+
+  function handleSymptomInput(rawText) {
+    var clean = (rawText || "").trim();
+    if (!clean) return;
+    updateSpokenDisplay("doctorSpokenBox", clean);
+    var mk = matchPlantOrCropKey(clean);
+    if (mk) { $("crop").value = mk; updateAutoCropBadge(mk, true); }
+    var diag = buildPlantDiagnosis({
+      cropVal: $("crop").value,
+      symKeys: selectedSyms.length ? selectedSyms.slice() : ["spots"],
+      sourceText: clean,
+      hasPhoto: !!uploadedPhotoDataUrl,
+      hasExplicitSyms: selectedSyms.length > 0
+    });
+    diag._rebuildOptions = { cropVal: $("crop").value, symKeys: selectedSyms.length ? selectedSyms.slice() : ["spots"], sourceText: clean, hasPhoto: !!uploadedPhotoDataUrl, hasExplicitSyms: selectedSyms.length > 0 };
+    renderDiagnosisCard(diag, true);
+  }
+
+  function renderDiagnosisCard(diag, shouldAutoSpeak) {
+    lastDiagnosisData = diag;
+    var out = $("out");
+    var overallSev = ["low", "medium", "high"].indexOf(diag.overallSeverity) > -1 ? diag.overallSeverity : "medium";
+    var issues = Array.isArray(diag.issues) ? diag.issues : [];
+
+    var issuesHtml = issues.map(function (it) {
+      var sv = ["low", "medium", "high"].indexOf(it.severity) > -1 ? it.severity : overallSev;
+      return '<div class="diag-card"><div><strong>' + escapeHtml(it.title) + '</strong></div>' +
+        (it.symptomDetail ? '<div class="docs" style="margin-top:4px;">' + escapeHtml(it.symptomDetail) + '</div>' : '') +
+        '<div style="margin-top:8px;">' + escapeHtml(tr(T.sevN)) + ': <span class="badge sev-' + sv + '">' + escapeHtml(tr(T.sev[sv])) + '</span></div></div>';
+    }).join("");
+
+    var todayHtml = (diag.todayActions || []).map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("");
+    var organicActionsHtml = (diag.organicOptions || []).map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("");
+    var organicStoreBlocks = (diag.organicProducts || []).map(function (p) {
+      return '<div class="diag-card" style="margin-top:8px;margin-bottom:6px;padding:10px 12px;"><div style="font-weight:600;font-size:0.93rem;">🌿 ' + escapeHtml(p.label) + '</div>' + buildAmazonFlipkartLinks(p.query) + '</div>';
+    }).join("");
+
+    var chemArr = Array.isArray(diag.chemicalOptions) ? diag.chemicalOptions : [];
+    var chemHtml = chemArr.length
+      ? '<div class="sec"><h4>' + escapeHtml(tr(T.hChem)) + '</h4>' +
+        chemArr.map(function (c) {
+          return '<div class="diag-card" style="margin-top:8px;margin-bottom:8px;padding:10px 12px;"><div style="font-weight:600;">🧪 ' + escapeHtml(diag.cropLabel) + ' — ' + escapeHtml(c) + '</div><div class="docs" style="margin-top:2px;">' + escapeHtml(tr(T.price)) + '</div>' + buildAmazonFlipkartLinks(getCleanChemicalSearchQuery(c)) + '</div>';
+        }).join("") +
+        '<p class="docs" style="margin:6px 0 4px;">' + escapeHtml(tr(T.band)) + '</p>' +
+        '<div class="band"><span style="background:#b3261e;color:#fff">' + escapeHtml(tr(T.toxicityRed)) + '</span><span style="background:#e6c200;color:#111">' + escapeHtml(tr(T.toxicityYellow)) + '</span><span style="background:#1e62b5;color:#fff">' + escapeHtml(tr(T.toxicityBlue)) + '</span><span style="background:#25732b;color:#fff">' + escapeHtml(tr(T.toxicityGreen)) + '</span></div></div>'
+      : "";
+
+    var mapsUrl = userGpsCoords
+      ? "https://www.google.com/maps/search/plant+nursery+and+agro+input/@" + userGpsCoords.lat + "," + userGpsCoords.lng + ",14z"
+      : (userPlaceName ? "https://www.google.com/maps/search/" + encodeURIComponent("plant nursery and agro input near " + userPlaceName) : "https://www.google.com/maps/search/plant+nursery+and+agro+input+near+me");
+
+    out.innerHTML =
+      '<div style="margin-bottom:12px;"><div style="font-size:1.1rem;font-weight:700;color:var(--brand);margin-bottom:4px;">🌱 ' + escapeHtml(diag.cropLabel) + '</div>' +
+      '<div>' + escapeHtml(tr(T.overallSev)) + ': <span class="badge sev-' + overallSev + '">' + escapeHtml(tr(T.sev[overallSev])) + '</span></div></div>' +
+      issuesHtml +
+      '<div class="sec"><h4>' + escapeHtml(tr(T.hToday)) + '</h4><ul>' + todayHtml + '</ul></div>' +
+      '<div class="sec"><h4>' + escapeHtml(tr(T.hOrg)) + '</h4><ul>' + organicActionsHtml + '</ul>' + organicStoreBlocks + '</div>' +
+      chemHtml +
+      '<div class="sec"><h4>' + escapeHtml(tr(T.hBuy)) + '</h4><div class="row"><a class="apply" target="_blank" rel="noopener noreferrer" href="' + mapsUrl + '">📍 ' + escapeHtml(tr(T.near)) + '</a></div></div>' +
+      '<div class="safe"><b>' + escapeHtml(tr(T.hSafe)) + '</b><p style="margin:6px 0;">' + escapeHtml(tr(T.safe)) + '</p><p style="margin:0;font-size:0.9rem;">' + escapeHtml(tr(T.disc)) + '</p></div>' +
+      '<div class="row" style="margin-top:12px;"><button type="button" class="listen" id="fl"></button><button type="button" class="stop-speak" id="fstop"></button></div>';
+
+    var summarySpeech = [
+      diag.cropLabel + ".",
+      tr(T.overallSev) + ": " + tr(T.sev[overallSev]) + ".",
+      issues[0] ? issues[0].title + "." : "",
+      tr(T.hToday) + ": " + (diag.todayActions || []).join(". "),
+      tr(T.hOrg) + ": " + (diag.organicOptions || []).join(". ")
+    ].filter(Boolean).join(" ");
+
+    var speakBtn = $("fl");
+    if (speakBtn) {
+      speakBtn.textContent = "🔊 " + tr(T.listen);
+      speakBtn.onclick = function () { speak(summarySpeech); };
+    }
+    var stopDiagBtn = $("fstop");
+    if (stopDiagBtn) {
+      stopDiagBtn.textContent = "⏹ " + tr(T.stop);
+      stopDiagBtn.onclick = stopSpeaking;
+    }
+
+    // R5: Automatically read aloud key diagnosis alert when generated
+    if (shouldAutoSpeak && autoReadAloud) {
+      speak(summarySpeech);
+    }
+  }
+
+  function runPlantDoctorDiagnosis() {
+    var typedVal = ($("symtxt").value || "").trim();
+    if (typedVal) {
+      updateSpokenDisplay("doctorSpokenBox", typedVal);
+      var mk = matchPlantOrCropKey(typedVal);
+      if (mk) { $("crop").value = mk; updateAutoCropBadge(mk, true); }
+    }
+    var syms = selectedSyms.length ? selectedSyms.slice() : (photoDetectedSyms.length ? photoDetectedSyms.slice() : ["spots"]);
+    var opts = { cropVal: $("crop").value, symKeys: syms, sourceText: typedVal, hasPhoto: !!uploadedPhotoDataUrl, hasExplicitSyms: selectedSyms.length > 0 };
+    var diag = buildPlantDiagnosis(opts);
+    diag._rebuildOptions = opts;
+    renderDiagnosisCard(diag, true);
+  }
+
+  function populateCropSelect() {
+    var sel = $("crop");
+    var prevVal = sel.value;
+    sel.innerHTML = "";
+    getAllCrops().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c.v; opt.textContent = tr(c.l);
+      sel.appendChild(opt);
+    });
+    if (prevVal) sel.value = prevVal;
+    updateAutoCropBadge(sel.value, false);
+  }
+
+  function applyLayoutMode(mode) {
+    layoutMode = mode;
+    [$("vs"), $("vf")].forEach(function (m) {
+      m.classList.remove("mode-mobile", "mode-laptop");
+      if (mode === "mobile") m.classList.add("mode-mobile");
+      if (mode === "laptop") m.classList.add("mode-laptop");
+    });
+    $("modeAi").setAttribute("aria-pressed", mode === "ai" ? "true" : "false");
+    $("modeMobile").setAttribute("aria-pressed", mode === "mobile" ? "true" : "false");
+    $("modeLaptop").setAttribute("aria-pressed", mode === "laptop" ? "true" : "false");
+  }
+
+  function buildOtherLanguageMenu() {
+    var menu = $("otherLangMenu");
+    if (!menu) return;
+    menu.innerHTML = "";
+    OTHER_INDIAN_LANGUAGES.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.dataset.l = item.code; btn.setAttribute("role", "option");
+      btn.setAttribute("aria-pressed", L === item.code ? "true" : "false");
+      btn.innerHTML = '<span>' + escapeHtml(item.native) + '</span><span class="docs">' + escapeHtml(item.en) + '</span>';
+      btn.onclick = function (e) {
+        e.stopPropagation(); L = item.code; menu.classList.add("hide");
+        $("otherLangBtn").setAttribute("aria-expanded", "false");
+        refreshUI();
+      };
+      menu.appendChild(btn);
+    });
+  }
+
+  function refreshUI() {
+    stopOverlappingPlayback(null);
+    document.documentElement.lang = L;
+    var primaryBtns = document.querySelectorAll("#langs > button[data-l]");
+    for (var i = 0; i < primaryBtns.length; i++) {
+      primaryBtns[i].setAttribute("aria-pressed", primaryBtns[i].dataset.l === L ? "true" : "false");
+    }
+    var activeOther = OTHER_INDIAN_LANGUAGES.find(function (x) { return x.code === L; });
+    var otherBtn = $("otherLangBtn");
+    if (otherBtn) {
+      otherBtn.setAttribute("aria-pressed", activeOther ? "true" : "false");
+      otherBtn.textContent = activeOther ? (activeOther.native + " ▾") : tr(T.otherBtn);
+    }
+    buildOtherLanguageMenu();
+
+    $("tag").textContent = tr(T.tag);
+    $("modeAiLabel").textContent = tr(T.modeAi);
+    $("modeMobile").textContent = tr(T.modeMobile);
+    $("modeLaptop").textContent = tr(T.modeLaptop);
+    $("tabS").textContent = tr(T.tabS);
+    $("tabF").textContent = tr(T.tabF);
+    $("askh").textContent = tr(T.askh);
+    $("resh").textContent = tr(T.resh);
+    $("txt").placeholder = tr(T.ph);
+    $("go").textContent = tr(T.go);
+    $("again").textContent = tr(T.again);
+    setCleanStatus(tr(T.note));
+    syncDisturbanceButtons();
+
+    $("fh").textContent = tr(T.fh);
+    $("cropL").textContent = tr(T.cropL);
+    $("photoL").textContent = tr(T.photoL);
+    $("dropT").textContent = tr(T.dropT);
+    $("symL").textContent = tr(T.symL);
+    $("symtxt").placeholder = tr(T.typeSym);
+    $("symgo").textContent = tr(T.go);
+    $("analyze").textContent = tr(T.analyze);
+    $("fres").textContent = tr(T.fres);
+    $("fnote").textContent = tr(T.fnote);
+    $("out").innerHTML = '<div class="empty">' + escapeHtml(tr(T.fempty)) + "</div>";
+
+    populateCropSelect();
+    renderSymptomChips();
+    renderSchemesChat();
+    if (aiSchemesResult && aiSchemesResult.length) translateDisplayedSchemes();
+    if (lastDiagnosisData && lastDiagnosisData._rebuildOptions) {
+      var rebuilt = buildPlantDiagnosis(lastDiagnosisData._rebuildOptions);
+      rebuilt._rebuildOptions = lastDiagnosisData._rebuildOptions;
+      renderDiagnosisCard(rebuilt, false);
+    }
+
+    // Notify R5 tools bar, directory, weather heading & onboarding to update language
+    if (typeof window.AGRIMATE_REFRESH_R5 === "function") window.AGRIMATE_REFRESH_R5();
+  }
+
+  $("langs").onclick = function (e) {
+    var btn = e.target.closest("button[data-l]");
+    if (!btn || btn.closest("#otherLangMenu")) return;
+    L = btn.dataset.l;
+    $("otherLangMenu").classList.add("hide");
+    $("otherLangBtn").setAttribute("aria-expanded", "false");
+    refreshUI();
+  };
+
+  $("otherLangBtn").onclick = function (e) {
+    e.stopPropagation();
+    var menu = $("otherLangMenu");
+    var isHidden = menu.classList.contains("hide");
+    menu.classList.toggle("hide", !isHidden);
+    $("otherLangBtn").setAttribute("aria-expanded", isHidden ? "true" : "false");
+  };
+
+  document.addEventListener("click", function (e) {
+    var wrap = document.querySelector(".other-lang-wrap");
+    if (wrap && !wrap.contains(e.target)) {
+      $("otherLangMenu").classList.add("hide");
+      $("otherLangBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  $("tabs").onclick = function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    stopOverlappingPlayback(null);
+    var isSchemes = btn.dataset.t === "s";
+    $("vs").classList.toggle("hide", !isSchemes);
+    $("vf").classList.toggle("hide", isSchemes);
+    $("tabS").setAttribute("aria-pressed", isSchemes ? "true" : "false");
+    $("tabF").setAttribute("aria-pressed", !isSchemes ? "true" : "false");
+    setCleanStatus(isSchemes ? tr(T.note) : tr(T.fnote));
+  };
+
+  $("modeBar").onclick = function (e) {
+    var btn = e.target.closest("button[data-m]");
+    if (btn) applyLayoutMode(btn.dataset.m);
+  };
+
+  $("crop").onchange = function () { updateAutoCropBadge($("crop").value, false); };
+
+  $("go").onclick = function () {
+    var val = $("txt").value.trim();
+    if (!val) return;
+    $("txt").value = ""; addBubble(val, true);
+    processSchemesWithAi({ freeText: val });
+  };
+  $("txt").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); $("go").click(); } };
+  $("mic").onclick = function () { startSpeechRecognition(function (s) { $("txt").value = s; $("go").click(); }, $("mic"), "schemeSpokenBox"); };
+
+  $("again").onclick = function () {
+    stopOverlappingPlayback(null); step = 0; ans = {}; aiSchemesResult = null; schemeSourceResults = null;
+    renderSchemesChat();
+  };
+
+  $("symgo").onclick = function () {
+    var val = $("symtxt").value.trim();
+    if (!val) return;
+    handleSymptomInput(val); $("symtxt").value = "";
+  };
+  $("symtxt").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); $("symgo").click(); } };
+  $("symmic").onclick = function () { startSpeechRecognition(function (s) { $("symtxt").value = s; handleSymptomInput(s); $("symtxt").value = ""; }, $("symmic"), "doctorSpokenBox"); };
+
+  $("photo").onchange = function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      uploadedPhotoDataUrl = String(reader.result || "");
+      $("prev").src = uploadedPhotoDataUrl;
+      $("prev").classList.remove("hide");
+      photoDetectedSyms = ["spots"];
+      runPlantDoctorDiagnosis();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  $("analyze").onclick = runPlantDoctorDiagnosis;
+
+  applyLayoutMode("ai");
+  refreshUI();
+})();
+</script>
+
+<script>
+window.AGRIMATE_SCHEMES = [
+  { id: "pm-kisan", name: "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)", level: "Central", category: "Income Support", benefit: "₹6,000 per year in 3 equal installments", eligibility_summary: "All landholding farmer families with cultivable land in their name.", required_documents: ["Aadhaar Card", "Land Ownership Records (Pattadar Passbook / Adangal)", "Bank Account Passbook"], application_steps: ["Visit the PM-KISAN portal and select 'New Farmer Registration'.", "Complete e-KYC via OTP or CSC center."], official_portal: "https://pmkisan.gov.in/" },
+  { id: "annadata-sukhibhava", name: "Annadata Sukhibhava (Andhra Pradesh)", level: "State (AP)", category: "Income Support", benefit: "₹20,000 per year (including ₹6,000 Central PM-KISAN share)", eligibility_summary: "Resident farmers of Andhra Pradesh owning cultivable land.", required_documents: ["Aadhaar Card", "Rice Card / Family Card (AP)", "Pattadar Passbook / 1-B Adangal"], application_steps: ["Verify e-KYC and land records at your local Rythu Seva Kendra (RSK)."], official_portal: "https://annadathasukhibhava.ap.gov.in/" },
+  { id: "pmfby", name: "PMFBY (Pradhan Mantri Fasal Bima Yojana)", level: "Central", category: "Crop Insurance", benefit: "Comprehensive crop loss coverage (2% Kharif, 1.5% Rabi)", eligibility_summary: "All farmers growing notified crops in notified areas.", required_documents: ["Aadhaar Card", "Bank Passbook", "Land Record / Sowing Certificate"], application_steps: ["Register on the PMFBY portal or visit a CSC / bank branch."], official_portal: "https://pmfby.gov.in/" },
+  { id: "kcc", name: "Kisan Credit Card (KCC)", level: "Central", category: "Credit & Loan", benefit: "Short-term crop loan up to ₹3 lakh at subsidized 4% interest", eligibility_summary: "Owner cultivators, tenant farmers, sharecroppers aged 18–75.", required_documents: ["Aadhaar Card & PAN Card", "Land Ownership Records", "Passport-size Photographs"], application_steps: ["Apply via bank branch or JanSamarth portal."], official_portal: "https://www.jansamarth.in/" },
+  { id: "pm-kusum", name: "PM-KUSUM (Solar Pump)", level: "Central", category: "Energy & Irrigation", benefit: "Up to 60% subsidy on standalone solar pumps", eligibility_summary: "Farmers with agricultural land and water source access.", required_documents: ["Aadhaar Card", "Land Records", "Bank Account Details"], application_steps: ["Apply via state nodal agency on PM-KUSUM portal."], official_portal: "https://pmkusum.mnre.gov.in/" },
+  { id: "soil-health-card", name: "Soil Health Card (SHC) Scheme", level: "Central", category: "Soil & Advisory", benefit: "Free soil testing and fertiliser recommendations every 2 years", eligibility_summary: "All farmers cultivating agricultural land across India.", required_documents: ["Aadhaar Card", "Land Survey Number"], application_steps: ["Submit a soil sample at your local RSK."], official_portal: "https://soilhealth.dac.gov.in/" },
+  { id: "pmksy-micro-irrigation", name: "PMKSY - Per Drop More Crop", level: "Central", category: "Irrigation", benefit: "55% subsidy for small/marginal farmers on drip/sprinkler", eligibility_summary: "Farmers with a dependable water source.", required_documents: ["Aadhaar Card", "Land Records", "Bank Passbook"], application_steps: ["Apply via state micro-irrigation portal or RSK."], official_portal: "https://pmksy.gov.in/" },
+  { id: "apmip", name: "APMIP (AP Micro Irrigation Project)", level: "State (AP)", category: "Irrigation", benefit: "Up to 90% subsidy for small/marginal farmers in AP", eligibility_summary: "AP farmers with borewell/canal water source.", required_documents: ["Aadhaar Card", "Pattadar Passbook", "Bank Passbook"], application_steps: ["Register at RSK or APMIP portal."], official_portal: "https://apmip.ap.gov.in/" },
+  { id: "enam", name: "e-NAM (National Agriculture Market)", level: "Central", category: "Market Access", benefit: "Online trading platform for transparent price discovery", eligibility_summary: "All farmers selling through e-NAM APMC mandis.", required_documents: ["Aadhaar Card", "Bank Passbook"], application_steps: ["Register as Farmer on e-NAM portal."], official_portal: "https://www.enam.gov.in/" },
+  { id: "pkvy", name: "PKVY (Paramparagat Krishi Vikas Yojana)", level: "Central", category: "Organic Farming", benefit: "₹31,500 per hectare over 3 years for organic farming", eligibility_summary: "Farmer clusters committing to organic farming for 3 years.", required_documents: ["Aadhaar Card", "Land Records", "Bank Passbook"], application_steps: ["Form a cluster through agriculture officer or FPO."], official_portal: "https://pgsindia-ncof.gov.in/" }
+];
+
+window.AGRIMATE_CROP_TOOLS = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'/><meta name='viewport' content='width=device-width,initial-scale=1.0'/><title>Crop & Soil Tools</title><style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f4f7f3;color:#1b2a26}.panel{background:#fff;border:1px solid #d6e2d8;border-radius:14px;padding:16px;margin-bottom:16px}h2{margin:0 0 8px;color:#19541e}label{display:block;font-weight:600;margin:10px 0 4px}select,input,button{width:100%;padding:10px;border:1px solid #d6e2d8;border-radius:10px;font:inherit;box-sizing:border-box}button{background:#25732b;color:#fff;border:0;margin-top:12px;font-weight:600;cursor:pointer}.res{margin-top:12px;padding:12px;border-radius:10px;background:#e6f2e5;border:1px solid #25732b;display:none}</style></head><body><div class='panel'><h2>1. Leaf Disease Detection (TF.js)</h2><label for='dm'>Demo Mode</label><select id='dm'><option value='BLB'>Simulate: Paddy Bacterial Leaf Blight (91%)</option><option value='EB'>Simulate: Tomato Early Blight (93%)</option><option value='LOW'>Simulate: Blurry / Low Confidence (42%)</option></select><button id='db'>Diagnose Leaf</button><div id='dr' class='res'></div></div><div class='panel'><h2>2. Soil Health Card Calculator</h2><label>Crop</label><select id='sc'><option value='Paddy'>Paddy (Rice)</option><option value='Tomato'>Tomato</option></select><label>N / P / K (kg/ha)</label><div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px'><input id='vn' type='number' value='220'/><input id='vp' type='number' value='18'/><input id='vk' type='number' value='150'/></div><button id='cb'>Calculate Dose (per acre)</button><div id='sr' class='res'></div></div><script>document.getElementById('db').onclick=function(){var v=document.getElementById('dm').value,b=document.getElementById('dr');b.style.display='block';b.innerHTML=v==='LOW'?'<strong>Low Confidence (42%)</strong> — Please retake photo in daylight.':(v==='BLB'?'<strong>Paddy — Bacterial Leaf Blight (91%)</strong><br>Spray Copper Oxychloride + drain excess water.':'<strong>Tomato — Early Blight (93%)</strong><br>Spray Mancozeb 75% WP or Neem oil.');};document.getElementById('cb').onclick=function(){var b=document.getElementById('sr');b.style.display='block';b.innerHTML='<strong>Recommended Dose (per acre):</strong><br>Urea: 109 kg • DAP: 65 kg • MOP: 33 kg';};<\/script></body></html>";
+
+window.AGRIMATE_TELUGU = "<!DOCTYPE html><html lang='te'><head><meta charset='UTF-8'/><meta name='viewport' content='width=device-width,initial-scale=1.0'/><title>Telugu Weather & Mandi</title><style>body{font-family:system-ui,'Noto Sans Telugu',sans-serif;margin:0;padding:12px;background:#f4f7f3;color:#1b2a26}.panel{background:#fff;border:1px solid #d6e2d8;border-radius:14px;padding:14px;margin-bottom:14px}h2{margin:0 0 8px;color:#19541e;font-size:1.05rem}.btn{padding:10px 14px;border:0;border-radius:20px;background:#d96f14;color:#fff;font-weight:700;cursor:pointer;margin:4px 4px 0 0}table{width:100%;border-collapse:collapse;font-size:0.9rem}th,td{text-align:left;padding:6px;border-bottom:1px solid #d6e2d8}.reply{margin-top:8px;padding:10px;border-radius:10px;background:#e6f2e5;border:1px solid #25732b;display:none}</style></head><body><div class='panel'><h2>🎤 తెలుగు వాయిస్ సహాయకుడు</h2><button class='btn' id='aw'>“రేపు వర్షం పడుతుందా?”</button><button class='btn' id='ap'>“ఈరోజు మార్కెట్ ధరలు”</button><div id='vr' class='reply'></div></div><div class='panel'><h2>🏪 సమీప 3 మార్కెట్ల ధరలు</h2><table><tr><th>మార్కెట్</th><th>పంట</th><th>₹/క్విం.</th></tr><tr><td>Rajahmundry</td><td>Paddy</td><td>₹2320</td></tr><tr><td>Kakinada</td><td>Tomato</td><td>₹1850</td></tr><tr><td>Amalapuram</td><td>Banana</td><td>₹1600</td></tr></table></div><script>function say(t){var r=document.getElementById('vr');r.style.display='block';r.textContent=t;if('speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='te-IN';speechSynthesis.speak(u);}}document.getElementById('aw').onclick=function(){say('రేపు వర్షం వచ్చే అవకాశం 20 శాతం. వాతావరణం పొడిగా ఉంటుంది.');};document.getElementById('ap').onclick=function(){say('రాజమండ్రిలో వరి ధర క్వింటాలుకు 2320 రూపాయలు. కాకినాడలో టమాటా 1850 రూపాయలు.');};<\/script></body></html>";
+</script>
+
+<!-- R5: Tools Bar, Localized Directory, Read Aloud Toggle, & 4-Step Replayable Onboarding -->
+<script>
+(function () {
+  "use strict";
+  var tr = window.AGRIMATE_TR;
+  var T = window.AGRIMATE_T;
+  var records = Array.isArray(window.AGRIMATE_SCHEMES) ? window.AGRIMATE_SCHEMES : [];
+
+  // R5 4-step Onboarding Content (English, Telugu, Hindi)
+  var ONBOARD_STEPS = [
+    {
+      icon: "🌐",
+      title: { en: "1. Choose Your Language", te: "1. మీ భాషను ఎంచుకోండి", hi: "1. अपनी भाषा चुनें" },
+      desc: {
+        en: "Tap English, తెలుగు, हिंदी, or ಕನ್ನಡ at the top to switch all screens, buttons, and voice output to your preferred language.",
+        te: "పైన ఉన్న English, తెలుగు, हिंदी లేదా ಕನ್ನಡ బటన్‌ను నొక్కి అన్ని స్క్రీన్‌లు మరియు వాయిస్‌ను మీ భాషలోకి మార్చుకోండి.",
+        hi: "ऊपर दिए गए English, తెలుగు, हिंदी या ಕನ್ನಡ बटन को दबाकर पूरी ऐप और आवाज़ अपनी भाषा में बदलें।"
+      }
+    },
+    {
+      icon: "🌱",
+      title: { en: "2. Check Crop Problem", te: "2. పంట సమస్యను పరీక్షించండి", hi: "2. फसल की समस्या जांचें" },
+      desc: {
+        en: "In Farmer Doctor, pick your crop, upload a leaf photo or tap symptoms, and get instant organic and safe chemical advice.",
+        te: "రైతు డాక్టర్‌లో మీ పంటను ఎంచుకుని, ఆకు ఫోటో అప్‌లోడ్ చేయండి లేదా లక్షణాలను నొక్కి వెంటనే సలహా పొందండి.",
+        hi: "किसान डॉक्टर में अपनी फसल चुनें, पत्ते की फोटो डालें या लक्षण चुनकर तुरंत जैविक व सुरक्षित दवा की सलाह पाएं।"
+      }
+    },
+    {
+      icon: "🏛️",
+      title: { en: "3. Find Schemes & Mandi Prices", te: "3. పథకాలు & మార్కెట్ ధరలు", hi: "3. योजनाएं और मंडी भाव" },
+      desc: {
+        en: "Switch to Find Schemes or open Scheme Directory for government benefits, and scroll down for Weather & Mandi prices.",
+        te: "ప్రభుత్వ ప్రయోజనాల కోసం పథకాలు లేదా పథకాల డైరెక్టరీని తెరవండి. వాతావరణం, మార్కెట్ ధరల కోసం కిందకు స్క్రోల్ చేయండి.",
+        hi: "सरकारी लाभ के लिए योजनाएं या योजना निर्देशिका खोलें। मौसम और मंडी भाव देखने के लिए नीचे स्क्रॉल करें।"
+      }
+    },
+    {
+      icon: "🔊",
+      title: { en: "4. Listen with Read Aloud", te: "4. చదివి వినిపించండి (వాయిస్)", hi: "4. बोलकर सुनें (वॉइस)" },
+      desc: {
+        en: "When Read Aloud is ON, key diagnosis alerts and scheme results are spoken aloud in your selected language automatically.",
+        te: "చదివి వినిపించు ఆన్‌లో ఉన్నప్పుడు, ముఖ్యమైన నిర్ధారణ మరియు పథకాల ఫలితాలు మీ భాషలో స్వయంగా వినిపిస్తాయి.",
+        hi: "बोलकर पढ़ें चालू होने पर मुख्य जांच और योजना के परिणाम आपकी चुनी हुई भाषा में अपने आप सुनाई देंगे।"
+      }
+    }
+  ];
+
+  var ONBOARD_UI = {
+    title: { en: "Quick App Guide", te: "యాప్ మార్గదర్శి", hi: "त्वरित ऐप गाइड" },
+    back: { en: "Back", te: "వెనుకకు", hi: "पीछे" },
+    next: { en: "Next", te: "తర్వాత", hi: "आगे" },
+    skip: { en: "Skip", te: "దాటవేయి", hi: "छोड़ें" },
+    finish: { en: "Done", te: "పూర్తి", hi: "पूर्ण" },
+    readStep: { en: "Read step aloud", te: "ఈ దశను వినిపించండి", hi: "यह चरण सुनें" }
+  };
+
+  function make(tag, text, className) {
+    var el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  }
+
+  var bar = document.createElement("div");
+  bar.className = "agrimate-tools-bar";
+  bar.setAttribute("aria-label", "Additional tools");
+  var navStrip = document.querySelector(".nav-strip");
+  if (navStrip) navStrip.insertAdjacentElement("afterend", bar);
+  else document.body.prepend(bar);
+
+  function createDialog(labelText) {
+    var dialog = make("dialog", undefined, "agrimate-dialog");
+    dialog.setAttribute("aria-label", labelText);
+    var header = make("header");
+    var h2 = make("h2", labelText);
+    var close = make("button", tr(T.closeBtn));
+    close.type = "button";
+    close.onclick = function () { dialog.close(); };
+    header.append(h2, close);
+    dialog.append(header);
+    document.body.append(dialog);
+    return { dialog: dialog, h2: h2, close: close };
+  }
+
+  // Scheme Directory Dialog
+  var dirObj = createDialog(tr(T.dirBtn));
+  var filters = make("div", undefined, "directory-filters");
+  var search = make("input");
+  search.type = "search";
+  search.placeholder = tr(T.searchPh);
+  search.setAttribute("aria-label", tr(T.searchPh));
+  var level = make("select");
+  level.setAttribute("aria-label", "Scheme level");
+  filters.append(search, level);
+  var count = make("p");
+  count.setAttribute("aria-live", "polite");
+  var grid = make("div", undefined, "directory-grid");
+  dirObj.dialog.append(filters, count, grid);
+
+  function populateLevels() {
+    var prev = level.value;
+    level.replaceChildren();
+    var allOpt = make("option", tr(T.allLevels)); allOpt.value = "ALL";
+    level.append(allOpt);
+    var seen = {};
+    records.forEach(function (r) {
+      if (r.level && !seen[r.level]) {
+        seen[r.level] = true;
+        var o = make("option", r.level); o.value = r.level;
+        level.append(o);
+      }
+    });
+    if (prev) level.value = prev;
+  }
+
+  function renderDirectory() {
+    var q = (search.value || "").toLowerCase().trim();
+    var selLvl = level.value || "ALL";
+    var matches = records.filter(function (r) {
+      return (selLvl === "ALL" || r.level === selLvl) && (!q || JSON.stringify(r).toLowerCase().includes(q));
+    });
+    count.textContent = matches.length + " " + tr(T.schemesCount);
+    grid.replaceChildren();
+    matches.forEach(function (r) {
+      var card = make("article", undefined, "directory-card");
+      card.append(make("h3", r.name), make("p", [r.level, r.category].filter(Boolean).join(" · ")), make("p", r.benefit), make("p", r.eligibility_summary));
+      function addList(title, values) {
+        if (!Array.isArray(values) || !values.length) return;
+        var d = make("details"); d.append(make("summary", title));
+        var ul = make("ul"); values.forEach(function (v) { ul.append(make("li", v)); });
+        d.append(ul); card.append(d);
+      }
+      addList(tr(T.reqDocs), r.required_documents);
+      addList(tr(T.appSteps), r.application_steps);
+      if (r.official_portal) {
+        var a = make("a", tr(T.officialPortal));
+        a.href = r.official_portal; a.target = "_blank"; a.rel = "noopener noreferrer";
+        card.append(a);
+      }
+      grid.append(card);
+    });
+  }
+  search.addEventListener("input", renderDirectory);
+  level.addEventListener("change", renderDirectory);
+
+  var dirBtn = make("button", tr(T.dirBtn));
+  dirBtn.type = "button";
+  dirBtn.onclick = function () { populateLevels(); renderDirectory(); dirObj.dialog.showModal(); };
+  bar.append(dirBtn);
+
+  // Crop & Soil Tools Dialog
+  var toolsObj = createDialog(tr(T.toolsBtn));
+  var frame = make("iframe");
+  frame.title = "Leaf and soil calculators";
+  frame.srcdoc = window.AGRIMATE_CROP_TOOLS;
+  toolsObj.dialog.append(frame);
+  var toolsBtn = make("button", tr(T.toolsBtn));
+  toolsBtn.type = "button";
+  toolsBtn.onclick = function () { toolsObj.dialog.showModal(); };
+  bar.append(toolsBtn);
+
+  // Weather & Mandi Section
+  var weather = make("section", undefined, "agrimate-weather-section");
+  weather.id = "telugu-weather";
+  var weatherHeading = make("h2", tr(T.weatherHeading));
+  weather.append(weatherHeading);
+  var weatherFrame = make("iframe");
+  weatherFrame.title = "Telugu weather, mandi prices and voice assistant";
+  weatherFrame.allow = "geolocation; microphone";
+  weatherFrame.srcdoc = window.AGRIMATE_TELUGU;
+  weather.append(weatherFrame);
+  bar.insertAdjacentElement("afterend", weather);
+
+  var weatherBtn = make("button", tr(T.weatherBtn));
+  weatherBtn.type = "button";
+  weatherBtn.onclick = function () { weather.scrollIntoView({ behavior: "smooth" }); };
+  bar.append(weatherBtn);
+
+  // R5: Read Aloud Auto-TTS Toggle Button
+  var ttsBtn = make("button", tr(T.readAloudOn));
+  ttsBtn.type = "button";
+  ttsBtn.setAttribute("aria-pressed", "true");
+  ttsBtn.onclick = function () {
+    var next = !window.AGRIMATE_IS_AUTO_READ();
+    window.AGRIMATE_SET_AUTO_READ(next);
+    ttsBtn.setAttribute("aria-pressed", next ? "true" : "false");
+    ttsBtn.textContent = (next ? "🔊 " + tr(T.readAloudOn) : "🔇 " + tr(T.readAloudOff));
+    if (!next) window.AGRIMATE_STOP_SPEAK();
+  };
+  bar.append(ttsBtn);
+
+  // R5: 4-Step Replayable Onboarding Dialog
+  var onboardObj = createDialog(tr(ONBOARD_UI.title));
+  onboardObj.dialog.classList.add("onboard-dialog");
+  var obIndex = 0;
+  var obDots = make("div", undefined, "onboard-steps-dots");
+  var obBody = make("div", undefined, "onboard-body");
+  var obIcon = make("span", "", "onboard-icon");
+  var obH3 = make("h3", "");
+  var obP = make("p", "");
+  var obReadBtn = make("button", "🔊 " + tr(ONBOARD_UI.readStep));
+  obReadBtn.type = "button";
+  obReadBtn.onclick = function () {
+    var st = ONBOARD_STEPS[obIndex];
+    window.AGRIMATE_SPEAK(tr(st.title) + ". " + tr(st.desc));
+  };
+  obBody.append(obIcon, obH3, obP, obReadBtn);
+
+  var obActions = make("div", undefined, "onboard-actions");
+  var obLeft = make("div"); obLeft.style.cssText = "display:flex;gap:6px;";
+  var obRight = make("div"); obRight.style.cssText = "display:flex;gap:6px;";
+  var obSkip = make("button", tr(ONBOARD_UI.skip)); obSkip.type = "button";
+  var obBack = make("button", tr(ONBOARD_UI.back)); obBack.type = "button";
+  var obNext = make("button", tr(ONBOARD_UI.next), "btn-primary"); obNext.type = "button";
+  obLeft.append(obSkip);
+  obRight.append(obBack, obNext);
+  obActions.append(obLeft, obRight);
+  onboardObj.dialog.append(obDots, obBody, obActions);
+
+  function renderOnboardingStep() {
+    onboardObj.h2.textContent = tr(ONBOARD_UI.title);
+    onboardObj.close.textContent = tr(T.closeBtn);
+    var st = ONBOARD_STEPS[obIndex];
+    obIcon.textContent = st.icon;
+    obH3.textContent = tr(st.title);
+    obP.textContent = tr(st.desc);
+    obReadBtn.textContent = "🔊 " + tr(ONBOARD_UI.readStep);
+    obSkip.textContent = tr(ONBOARD_UI.skip);
+    obBack.textContent = tr(ONBOARD_UI.back);
+    obBack.style.display = obIndex === 0 ? "none" : "inline-flex";
+    obNext.textContent = obIndex === ONBOARD_STEPS.length - 1 ? tr(ONBOARD_UI.finish) : tr(ONBOARD_UI.next);
+    obDots.replaceChildren();
+    for (var i = 0; i < ONBOARD_STEPS.length; i++) {
+      var dot = make("span", undefined, "onboard-dot" + (i === obIndex ? " active" : ""));
+      obDots.append(dot);
+    }
+  }
+
+  function finishOnboarding() {
+    try { localStorage.setItem("agrimate_r5_onboarded", "1"); } catch (e) {}
+    window.AGRIMATE_STOP_SPEAK();
+    onboardObj.dialog.close();
+  }
+
+  obSkip.onclick = finishOnboarding;
+  obBack.onclick = function () { if (obIndex > 0) { obIndex--; renderOnboardingStep(); } };
+  obNext.onclick = function () {
+    if (obIndex < ONBOARD_STEPS.length - 1) { obIndex++; renderOnboardingStep(); }
+    else finishOnboarding();
+  };
+
+  var guideBtn = make("button", "❓ " + tr(T.guideBtn));
+  guideBtn.type = "button";
+  guideBtn.onclick = function () {
+    obIndex = 0;
+    renderOnboardingStep();
+    onboardObj.dialog.showModal();
+  };
+  bar.append(guideBtn);
+
+  // Sync all R5 tools/dialogs/weather heading whenever language changes
+  window.AGRIMATE_REFRESH_R5 = function () {
+    dirBtn.textContent = tr(T.dirBtn);
+    dirObj.h2.textContent = tr(T.dirBtn);
+    dirObj.close.textContent = tr(T.closeBtn);
+    search.placeholder = tr(T.searchPh);
+    search.setAttribute("aria-label", tr(T.searchPh));
+    toolsBtn.textContent = tr(T.toolsBtn);
+    toolsObj.h2.textContent = tr(T.toolsBtn);
+    toolsObj.close.textContent = tr(T.closeBtn);
+    weatherBtn.textContent = tr(T.weatherBtn);
+    weatherHeading.textContent = tr(T.weatherHeading);
+    guideBtn.textContent = "❓ " + tr(T.guideBtn);
+    var isOn = window.AGRIMATE_IS_AUTO_READ();
+    ttsBtn.textContent = isOn ? "🔊 " + tr(T.readAloudOn) : "🔇 " + tr(T.readAloudOff);
+    populateLevels();
+    renderDirectory();
+    if (onboardObj.dialog.open) renderOnboardingStep();
+  };
+
+  populateLevels();
+  renderDirectory();
+  window.AGRIMATE_REFRESH_R5();
+
+  // First-run automatic onboarding (saved in localStorage)
+  try {
+    if (!localStorage.getItem("agrimate_r5_onboarded")) {
+      setTimeout(function () {
+        obIndex = 0;
+        renderOnboardingStep();
+        if (typeof onboardObj.dialog.showModal === "function") onboardObj.dialog.showModal();
+      }, 300);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
