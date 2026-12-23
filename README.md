@@ -8,7 +8,7 @@ AgriMate is a smart agriculture support website designed to help farmers access 
 
 It provides information about government schemes, crop and plant diseases, weather conditions, market prices and farming guidance. The platform supports multiple Indian languages to make agricultural information easier to understand and access.
 
-Live Website:https://curly-mouse.ratalajahnavi.workers.dev/
+Live Website: https://tiny-heart-86a6.ratalajahnavi.workers.dev/
 
 🎯 Objectives
 
